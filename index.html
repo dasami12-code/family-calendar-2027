@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2E9DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1611" media="(prefers-color-scheme: dark)">
+<title>2027 가족 감성 달력</title>
+<style>
+  :root {
+    --bg: #F2E9DA;
+    --bg-deep: #E7DAC4;
+    --paper: #FFFBF2;
+    --paper-2: #F8F0E1;
+    --ink: #2E2A22;
+    --ink-soft: #62584A;
+    --ink-faint: #8D8270;
+    --line: #E1D3BC;
+    --accent: #B4553A;
+    --accent-deep: #8B3E2A;
+    --accent-pale: #FAE8DB;
+    --accent-2: #2F4A3C;
+    --accent-2-ink: #FBF6EA;
+    --accent-2-soft: #E9F0E8;
+    --gold: #C99A4A;
+    --heart: #D24A5C;
+    --heart-pale: #FBE7EA;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1B1611;
+      --bg-deep: #120F0B;
+      --paper: #2A231B;
+      --paper-2: #231D16;
+      --ink: #F4EADB;
+      --ink-soft: #C4B7A3;
+      --ink-faint: #948772;
+      --line: #43382C;
+      --accent: #E0774F;
+      --accent-deep: #B55B36;
+      --accent-pale: #3A271C;
+      --accent-2: #86AE96;
+      --accent-2-ink: #14201A;
+      --accent-2-soft: #223329;
+      --gold: #E0B25E;
+      --heart: #F07C8D;
+      --heart-pale: #3C2228;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  html { background: var(--bg-deep); }
+  body {
+    min-height: 100vh;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+    background:
+      radial-gradient(1100px 480px at 88% -90px, rgba(255, 208, 160, 0.38), transparent 70%),
+      radial-gradient(900px 420px at -12% 34%, rgba(206, 160, 112, 0.22), transparent 70%),
+      repeating-linear-gradient(93deg, rgba(120, 90, 50, 0.028) 0 1px, transparent 1px 7px),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  @media (prefers-color-scheme: dark) {
+    body {
+      background:
+        radial-gradient(1100px 480px at 88% -90px, rgba(224, 119, 79, 0.16), transparent 70%),
+        repeating-linear-gradient(93deg, rgba(255, 230, 190, 0.02) 0 1px, transparent 1px 7px),
+        var(--bg);
+    }
+  }
+  button { font: inherit; color: inherit; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, label:focus-within {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .vh {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    opacity: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0;
+  }
+  /* 사진 파일 입력: 화면에 붙박아 두어 사진을 고른 뒤 화면이 아래로 튀지 않게 한다 */
+  .vh-pin {
+    position: fixed; left: 0; top: 0; width: 1px; height: 1px;
+    margin: 0; padding: 0; opacity: 0; overflow: hidden; border: 0;
+    pointer-events: none;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- header ---------- */
+  .hero { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+  .hero-emblem { flex-shrink: 0; width: 54px; height: 54px; filter: drop-shadow(0 5px 7px rgba(90, 50, 20, 0.25)); }
+  .hero-emblem svg { display: block; width: 100%; height: 100%; }
+  .hero-text { min-width: 0; }
+  .hero-kicker {
+    margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+    color: var(--accent); font-family: 'Bodoni Moda', 'Pretendard', serif;
+  }
+  .hero-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hero-title {
+    margin: 1px 0 0; font-family: 'Hahmlet', 'Noto Serif CJK KR', 'Noto Serif KR', serif;
+    font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25;
+  }
+  .hero-tag {
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 12.5px; line-height: 1;
+    padding: 4px 9px 3px; border-radius: 999px; color: var(--accent-2-ink);
+    background: var(--accent-2); transform: translateY(1px);
+  }
+  .hero-sub { margin: 3px 0 0; font-size: 14px; color: var(--ink-soft); }
+
+  /* ---------- layout ---------- */
+  .layout { display: block; }
+  .stage { min-width: 0; }
+  .controls { min-width: 0; margin-top: 18px; }
+
+  /* ---------- month strip ---------- */
+  .strip-top {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin: 0 2px 8px;
+  }
+  .strip-year { font-family: 'Hahmlet', serif; font-weight: 800; font-size: 18px; color: var(--ink); }
+  .strip-season { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+  .month-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .month-chip {
+    position: relative; height: 50px; padding: 0 4px;
+    border-radius: 14px; border: 1.5px solid var(--line);
+    background: var(--paper); color: var(--ink);
+    font-family: 'Hahmlet', 'Noto Serif CJK KR', 'Noto Serif KR', serif; font-weight: 700; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    white-space: nowrap;
+    box-shadow: 0 2px 0 var(--line);
+    cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .month-chip .chip-dot { position: absolute; top: 6px; right: 7px; width: 6px; height: 6px; border-radius: 50%; }
+  .month-chip:active { transform: translateY(1px); box-shadow: none; }
+  .month-chip.active {
+    background: var(--accent-2); border-color: var(--accent-2); color: var(--accent-2-ink);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18); transform: translateY(-1px);
+  }
+  .month-chip.active .chip-dot { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
+
+  /* ---------- preview frame ---------- */
+  .paper-frame {
+    position: relative; margin-top: 14px; padding: 10px;
+    background: var(--paper); border-radius: 16px;
+    box-shadow: 0 22px 40px -22px rgba(60, 38, 14, 0.55), 0 0 0 1px rgba(150, 120, 80, 0.14);
+  }
+  .paper-frame canvas { display: block; width: 100%; height: auto; border-radius: 10px; background: #FBF5E8; }
+  .tape {
+    position: absolute; width: 78px; height: 26px; top: -11px; z-index: 2;
+    background: repeating-linear-gradient(45deg, rgba(214, 178, 110, 0.62) 0 9px, rgba(232, 204, 150, 0.62) 9px 18px);
+    border-left: 1px dashed rgba(255, 255, 255, 0.65);
+    border-right: 1px dashed rgba(255, 255, 255, 0.65);
+    box-shadow: 0 2px 4px rgba(60, 40, 10, 0.18);
+    pointer-events: none;
+  }
+  .tape-l { left: 22px; transform: rotate(-7deg); }
+  .tape-r { right: 22px; transform: rotate(6deg); }
+  .preview-note {
+    margin: 10px 0 0; text-align: center; font-size: 13.5px; color: var(--ink-faint);
+  }
+
+  /* 미리보기 사진 영역을 눌러 사진 넣기 (화면 위에만 얹히고 저장 PNG에는 들어가지 않음) */
+  .frame-canvas { position: relative; }
+  .photo-hit {
+    position: absolute; left: 0; top: 0; width: 100%; height: auto;
+    aspect-ratio: 1080 / 800;
+    display: block; cursor: pointer;
+    border-radius: 10px 10px 0 0;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  }
+  .photo-hit:focus-visible {
+    outline: 3px solid var(--gold); outline-offset: -3px;
+  }
+  .photo-hit-badge {
+    position: absolute; top: 9px; right: 10px;
+    display: inline-flex; align-items: center; gap: 5px;
+    max-width: calc(100% - 20px);
+    padding: 5px 10px 4px; border-radius: 999px;
+    background: rgba(30, 21, 12, 0.44); color: #FFF6EA;
+    font-family: 'Pretendard', sans-serif; font-weight: 600;
+    font-size: clamp(10.5px, 2.9vw, 13px); line-height: 1.2; letter-spacing: -0.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    box-shadow: 0 2px 10px rgba(20, 12, 4, 0.26), inset 0 0 0 1px rgba(255, 246, 234, 0.22);
+    pointer-events: none;
+    transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+  }
+  .photo-hit.has-photo .photo-hit-badge { opacity: 0.78; }
+  .photo-hit:hover .photo-hit-badge { background: rgba(30, 21, 12, 0.62); opacity: 1; }
+  .photo-hit:active .photo-hit-badge { transform: scale(0.97); }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-hit-badge { transition: none; }
+  }
+
+  /* ---------- panels ---------- */
+  .panel {
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px;
+    padding: 18px 16px 18px; margin-bottom: 14px;
+    box-shadow: 0 10px 24px -20px rgba(70, 45, 18, 0.5);
+  }
+  .panel-head { display: flex; align-items: center; gap: 9px; }
+  .step {
+    width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%;
+    background: var(--accent); color: #FFF8EE;
+    font-family: 'Jua', 'Pretendard', sans-serif; font-size: 16px; line-height: 1;
+    display: grid; place-items: center; transform: translateY(-1px);
+  }
+  .panel h2 {
+    margin: 0; font-family: 'Hahmlet', 'Noto Serif CJK KR', 'Noto Serif KR', serif;
+    font-size: 21px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3;
+  }
+  .panel-desc { margin: 7px 0 13px; font-size: 15px; line-height: 1.55; color: var(--ink-soft); word-break: keep-all; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 54px; padding: 0 18px; border-radius: 16px;
+    font-family: 'Pretendard', sans-serif; font-weight: 700; font-size: 18px;
+    border: 1.5px solid transparent; cursor: pointer; text-align: center;
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-soft { background: var(--paper-2); border-color: var(--line); color: var(--ink); }
+  .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink-soft); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFF8EE; }
+  .btn[disabled] { opacity: 0.5; cursor: default; }
+
+  /* photo */
+  .photo-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .photo-btn { flex: 1 1 150px; gap: 8px; cursor: pointer; }
+  #photoClear { padding: 0 14px; }
+  .photo-msg { margin: 9px 2px 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); min-height: 20px; word-break: keep-all; }
+  .photo-pos { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .pp-label { flex-shrink: 0; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+  .seg {
+    flex: 1; display: flex; gap: 3px; padding: 3px;
+    background: var(--paper-2); border: 1.5px solid var(--line); border-radius: 13px;
+  }
+  .seg button {
+    flex: 1; min-height: 42px; border: none; border-radius: 9px;
+    background: transparent; font-size: 15px; font-weight: 600; color: var(--ink-soft); cursor: pointer;
+  }
+  .seg button.active { background: var(--accent-2); color: var(--accent-2-ink); }
+  h3.sub {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin: 16px 0 8px; font-family: 'Pretendard', sans-serif; font-size: 16px; font-weight: 700;
+  }
+  .hint { font-weight: 500; font-size: 13px; color: var(--ink-soft); }
+  .season-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .season-btn {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; text-align: center; min-width: 0;
+    min-height: 94px; padding: 10px 6px; border-radius: 16px;
+    border: 1.5px solid var(--line); background: var(--paper-2); cursor: pointer;
+  }
+  .swatch {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), 0 2px 5px rgba(60, 40, 10, 0.2);
+  }
+  .season-txt { min-width: 0; max-width: 100%; }
+  .season-txt b { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .season-txt small { display: block; font-size: 12px; color: var(--ink-soft); line-height: 1.3; white-space: nowrap; }
+  .season-btn .check {
+    position: absolute; top: 6px; right: 6px; width: 19px; height: 19px; border-radius: 50%;
+    background: var(--accent-2); color: var(--accent-2-ink); font-size: 11px;
+    display: none; align-items: center; justify-content: center;
+  }
+  .season-btn.active { border-color: var(--accent-2); background: var(--accent-2-soft); box-shadow: 0 0 0 2px rgba(47, 74, 60, 0.14); }
+  .season-btn.active .check { display: flex; }
+
+  /* quotes */
+  .quote-list { display: flex; flex-direction: column; gap: 8px; }
+  .quote-btn {
+    position: relative; display: flex; align-items: flex-start; gap: 10px; width: 100%;
+    min-height: 56px; padding: 12px 38px 12px 14px; text-align: left;
+    border-radius: 16px; border: 1.5px solid var(--line); background: var(--paper);
+    cursor: pointer;
+  }
+  .qmark { font-family: 'Hahmlet', serif; font-weight: 800; font-size: 30px; line-height: 0.9; color: var(--accent); margin-top: 1px; flex-shrink: 0; }
+  .qbody { min-width: 0; }
+  .qtext { display: block; font-family: 'Hahmlet', 'Noto Serif CJK KR', 'Noto Serif KR', serif; font-weight: 600; font-size: 18px; line-height: 1.5; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .qsrc { display: block; font-family: 'Pretendard', sans-serif; font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; }
+  .qcheck {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line);
+    color: transparent; font-size: 13px; display: flex; align-items: center; justify-content: center;
+  }
+  .quote-btn.active { border-color: var(--accent); background: var(--accent-pale); }
+  .quote-btn.active .qcheck { background: var(--accent); border-color: var(--accent); color: #FFF8EE; }
+
+  .field-label { display: flex; align-items: center; gap: 8px; margin: 15px 0 6px; font-size: 15px; font-weight: 700; }
+  .in-use {
+    font-family: 'Jua', sans-serif; font-weight: 400; font-size: 12px; line-height: 1;
+    padding: 4px 8px; border-radius: 999px; background: var(--accent-2); color: var(--accent-2-ink);
+  }
+  #customInput {
+    display: block; width: 100%; min-height: 88px; padding: 13px 15px;
+    border-radius: 16px; border: 1.5px solid var(--line); background: var(--paper);
+    font-family: 'Hahmlet', 'Noto Serif CJK KR', 'Noto Serif KR', serif; font-size: 18.5px; font-weight: 600; line-height: 1.5;
+    color: var(--ink); resize: vertical;
+  }
+  #customInput::placeholder { color: var(--ink-faint); font-weight: 400; font-size: 16px; }
+  .field-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 13px; color: var(--ink-faint); }
+  .link-btn {
+    background: none; border: none; color: var(--accent); font-size: 14px; font-weight: 700;
+    text-decoration: underline; text-underline-offset: 3px; padding: 8px 4px; cursor: pointer;
+  }
+
+  /* anniversary mini calendar */
+  .mini-cal {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px;
+    background: var(--paper-2); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 8px 6px 10px;
+  }
+  .mc-wd { text-align: center; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); padding: 4px 0 5px; }
+  .mc-wd.sun { color: #B84B38; }
+  .mc-wd.sat { color: #3F6594; }
+  @media (prefers-color-scheme: dark) {
+    .mc-wd.sun { color: #F08B78; }
+    .mc-wd.sat { color: #8FB7E8; }
+  }
+  .mc-pad { height: 50px; }
+  .mc-day {
+    position: relative; height: 50px; padding: 0; border: none; border-radius: 12px;
+    background: transparent; font-family: 'Pretendard', sans-serif; font-size: 18px; font-weight: 600;
+    color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center;
+    overflow: visible;
+  }
+  .mc-day .mc-num { transform: translateY(-2px); position: relative; z-index: 2; }
+  .mc-day.hol { color: #B5452F; }
+  @media (prefers-color-scheme: dark) { .mc-day.hol { color: #F08B78; } }
+  .mc-day.sat:not(.hol) { color: #3F6594; }
+  @media (prefers-color-scheme: dark) { .mc-day.sat:not(.hol) { color: #8FB7E8; } }
+  .mc-day .mc-dot {
+    position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); z-index: 2;
+    width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.55;
+  }
+  /* 단일 기념일: 날짜 숫자를 감싸는 동그라미 */
+  .mc-day.has-ring::after {
+    content: ''; position: absolute; z-index: 1; left: 50%; top: 50%;
+    width: 34px; height: 34px; border-radius: 50%; box-sizing: border-box;
+    transform: translate(-50%, calc(-50% - 2px)); pointer-events: none;
+    border: 2.5px solid var(--ring-color, #D24A5C);
+    background: var(--ring-fill, rgba(210, 74, 92, 0.11));
+  }
+  .mc-day.has-ring.ring-anniv { --ring-color: #CE4657; --ring-fill: rgba(210, 74, 92, 0.11); }
+  @media (prefers-color-scheme: dark) {
+    .mc-day.has-ring.ring-anniv { --ring-color: #F07C8D; --ring-fill: rgba(240, 124, 141, 0.16); }
+  }
+  /* 연속 일정: 시작일부터 종료일까지 가로로 이어지는 둥근 띠 */
+  .mc-day.in-span::before {
+    content: ''; position: absolute; z-index: 1; left: -1.5px; right: -1.5px; top: 7px; height: 36px;
+    background: var(--span-color, rgba(150, 205, 183, 0.62)); pointer-events: none;
+  }
+  .mc-day.in-span.span-row-start::before { left: 2px; border-top-left-radius: 999px; border-bottom-left-radius: 999px; }
+  .mc-day.in-span.span-row-end::before { right: 2px; border-top-right-radius: 999px; border-bottom-right-radius: 999px; }
+  .mc-day.in-span.span-c0 { --span-color: rgba(150, 205, 183, 0.62); }
+  .mc-day.in-span.span-c1 { --span-color: rgba(156, 198, 231, 0.58); }
+  .mc-day.in-span.span-c2 { --span-color: rgba(244, 190, 138, 0.62); }
+  .mc-day.in-span.span-c3 { --span-color: rgba(232, 176, 184, 0.56); }
+  @media (prefers-color-scheme: dark) {
+    .mc-day.in-span.span-c0 { --span-color: rgba(84, 146, 120, 0.55); }
+    .mc-day.in-span.span-c1 { --span-color: rgba(84, 132, 172, 0.55); }
+    .mc-day.in-span.span-c2 { --span-color: rgba(178, 122, 70, 0.55); }
+    .mc-day.in-span.span-c3 { --span-color: rgba(166, 96, 110, 0.52); }
+  }
+  .mc-day.sel { background: var(--accent-2-soft); box-shadow: inset 0 0 0 2.5px var(--accent-2); }
+  .mc-day.sel .mc-num { font-weight: 800; }
+
+  .anniv-editor {
+    margin-top: 10px; padding: 12px; border-radius: 16px;
+    background: var(--paper-2); border: 1.5px solid var(--line);
+  }
+  .anniv-date { margin-bottom: 8px; font-family: 'Hahmlet', 'Noto Serif CJK KR', 'Noto Serif KR', serif; font-weight: 800; font-size: 19px; color: var(--ink); }
+  .anniv-editor input[type="text"] {
+    display: block; width: 100%; min-height: 52px; padding: 0 14px;
+    border-radius: 13px; border: 1.5px solid var(--line); background: var(--paper);
+    font-family: 'Pretendard', sans-serif; font-size: 18px; color: var(--ink);
+  }
+  .anniv-editor input[type="text"]::placeholder { color: var(--ink-faint); font-size: 16.5px; }
+  .anniv-editor input[type="text"]:disabled { opacity: 0.55; }
+  .anniv-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .anniv-actions .btn { flex: 1; padding: 0 10px; }
+  .anniv-msg { margin: 8px 2px 0; font-size: 14px; font-weight: 600; color: var(--accent-2); min-height: 21px; }
+  @media (prefers-color-scheme: dark) { .anniv-msg { color: #A9D3B7; } }
+
+  .anniv-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .anniv-item {
+    width: 100%; display: flex; align-items: center; gap: 8px; min-height: 48px;
+    padding: 8px 12px; border-radius: 13px; border: 1.5px solid var(--line);
+    background: var(--paper); cursor: pointer; text-align: left; font-size: 16px;
+  }
+  .anniv-item .ai-heart { color: var(--heart); font-size: 16px; flex-shrink: 0; }
+  .anniv-item .ai-date { font-weight: 700; white-space: nowrap; }
+  .anniv-item .ai-memo { color: var(--ink-soft); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* save */
+  .save-panel { background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); }
+  .btn-save {
+    width: 100%; min-height: 64px; padding: 10px 16px; border-radius: 20px; border: none;
+    background: linear-gradient(135deg, #B4553A 0%, #C96A45 60%, #D07A4C 100%);
+    color: #FFF8EC; font-family: 'Jua', 'Pretendard', sans-serif; font-size: 23px; letter-spacing: -0.01em;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 6px 0 #8A3D29, 0 16px 24px -12px rgba(120, 50, 20, 0.55);
+    cursor: pointer; transition: transform 0.08s ease, box-shadow 0.08s ease;
+  }
+  .btn-save:active { transform: translateY(4px); box-shadow: 0 2px 0 #8A3D29, 0 8px 14px -10px rgba(120, 50, 20, 0.5); }
+  .btn-save:disabled { opacity: 0.72; }
+  .save-status { margin: 12px 2px 0; text-align: center; font-size: 15px; font-weight: 600; color: var(--accent-2); min-height: 22px; word-break: keep-all; }
+  @media (prefers-color-scheme: dark) { .save-status { color: #A9D3B7; } }
+
+  .foot { margin: 22px 0 6px; text-align: center; font-family: 'Hahmlet', serif; font-size: 13px; letter-spacing: 0.03em; color: var(--ink-faint); }
+
+  @media (max-width: 359px) {
+    .wrap { padding-left: 12px; padding-right: 12px; }
+    .month-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hero-title { font-size: 25px; }
+    .panel { padding: 16px 13px; }
+    .mc-pad, .mc-day { height: 46px; }
+    .mc-day { font-size: 17px; }
+    .mc-day.has-ring::after { width: 30px; height: 30px; border-width: 2px; }
+    .mc-day.in-span::before { top: 5px; height: 34px; }
+  }
+  @media (min-width: 940px) {
+    .wrap { padding: 24px 24px 40px; }
+    .hero { margin-bottom: 20px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .stage { position: sticky; top: 18px; }
+    .controls { margin-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-emblem" aria-hidden="true">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="10" width="52" height="48" rx="10" fill="#FFF9EF" stroke="#E2D2B8" stroke-width="2"/>
+        <path d="M6 20a10 10 0 0 1 10-10h32a10 10 0 0 1 10 10v6H6z" fill="#B4553A"/>
+        <rect x="18" y="4" width="5" height="13" rx="2.5" fill="#6E5A44"/>
+        <rect x="41" y="4" width="5" height="13" rx="2.5" fill="#6E5A44"/>
+        <path d="M32 49c-7-4.6-11-8.4-11-12.6 0-3.1 2.4-5.4 5.4-5.4 2.2 0 4.2 1.2 5.6 3.2 1.4-2 3.4-3.2 5.6-3.2 3 0 5.4 2.3 5.4 5.4C43 40.6 39 44.4 32 49z" fill="#D24A5C"/>
+      </svg>
+    </div>
+    <div class="hero-text">
+      <p class="hero-kicker">2027 FAMILY CALENDAR</p>
+      <div class="hero-title-row">
+        <h1 class="hero-title">가족 감성 달력</h1>
+        <span class="hero-tag">맛보기</span>
+      </div>
+      <p class="hero-sub">우리 가족의 한 해를 종이 달력 한 장에 담아요</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="stage" aria-label="달력 미리보기">
+      <div class="strip-top">
+        <span class="strip-year">2027년</span>
+        <span class="strip-season" id="seasonBadge">겨울 · 눈 톤</span>
+      </div>
+      <div class="month-strip" id="monthStrip" role="group" aria-label="2027년 월 선택"></div>
+
+      <div class="paper-frame">
+        <span class="tape tape-l" aria-hidden="true"></span>
+        <span class="tape tape-r" aria-hidden="true"></span>
+        <div class="frame-canvas">
+          <canvas id="card" width="1080" height="1440" role="img" aria-label="2027년 1월 가족 달력 카드 미리보기">2027 가족 달력 카드 미리보기</canvas>
+          <label class="photo-hit" id="photoHit" for="photoInput" title="사진을 눌러 이 달 사진을 넣거나 바꿀 수 있어요">
+            <span class="photo-hit-badge" id="photoHitBadge"><span aria-hidden="true">📷</span><span id="photoHitLabel">눌러서 사진 넣기</span></span>
+          </label>
+        </div>
+      </div>
+      <p class="preview-note">이 모습 그대로 단톡방에 보낼 이미지가 만들어져요 · 1080×1440</p>
+    </section>
+
+    <div class="controls">
+      <!-- 1. 사진과 계절 -->
+      <section class="panel" id="photoPanel">
+        <div class="panel-head"><span class="step" aria-hidden="true">1</span><h2>사진과 계절 감성</h2></div>
+        <p class="panel-desc">사진을 올리면 올린 사진 그대로, 장식 없이 깨끗하게 들어가요. 사진이 없으면 이 달의 계절 그림이 기본으로 들어갑니다.</p>
+        <div class="photo-row">
+          <label class="btn btn-soft photo-btn" for="photoInput">
+            <span aria-hidden="true">📷</span><span id="photoBtnLabel">우리 가족 사진 올리기</span>
+          </label>
+          <input id="photoInput" class="vh-pin" type="file" accept="image/*">
+          <button class="btn btn-ghost" id="photoClear" type="button" hidden>사진 지우기</button>
+        </div>
+        <p class="photo-msg" id="photoMsg" role="status"></p>
+        <div class="photo-pos" id="photoPosRow" hidden>
+          <span class="pp-label" id="photoPosLabel">사진 위치</span>
+          <div class="seg" id="photoPosSeg" role="group" aria-labelledby="photoPosLabel">
+            <button type="button" data-pos="top">위쪽</button>
+            <button type="button" data-pos="center">가운데</button>
+            <button type="button" data-pos="bottom">아래쪽</button>
+          </div>
+        </div>
+
+        <div class="photo-pos" id="photoToneRow" hidden>
+          <span class="pp-label" id="photoToneLabel">사진 색감</span>
+          <div class="seg" id="photoToneSeg" role="group" aria-labelledby="photoToneLabel">
+            <button type="button" data-tone="original">원본 그대로</button>
+            <button type="button" data-tone="soft">은은한 계절 톤</button>
+          </div>
+        </div>
+
+        <h3 class="sub">계절 감성 톤 <span class="hint" id="seasonHint">이 달 기본 감성 · 겨울</span></h3>
+        <div class="season-grid" id="seasonGrid" role="radiogroup" aria-label="계절 감성 필터"></div>
+      </section>
+
+      <!-- 2. 인생 한 구절 -->
+      <section class="panel" id="quotePanel">
+        <div class="panel-head"><span class="step" aria-hidden="true">2</span><h2>이 달의 인생 한 구절</h2></div>
+        <p class="panel-desc">마음에 드는 한 구절을 고르거나, 우리 가족만의 문구를 직접 적어 주세요.</p>
+        <div class="quote-list" id="quoteList" role="group" aria-label="추천 문구"></div>
+        <label class="field-label" for="customInput">내 추억 문구 직접 쓰기 <span class="in-use" id="customBadge" hidden>달력에 표시 중</span></label>
+        <textarea id="customInput" rows="2" maxlength="90" placeholder="예: 2027년 새해, 우리 가족 모두 건강하고 웃는 일만 가득하길"></textarea>
+        <div class="field-meta">
+          <span id="customCount">0 / 90</span>
+          <button type="button" class="link-btn" id="customClear" hidden>입력 지우기</button>
+        </div>
+      </section>
+
+      <!-- 3. 기념일 -->
+      <section class="panel" id="annivPanel">
+        <div class="panel-head"><span class="step" aria-hidden="true">3</span><h2>가족 기념일 하트</h2></div>
+        <p class="panel-desc">달력에서 날짜를 누르고 한 줄 메모를 남기면 카드 아래에 함께 적혀요. 하루짜리 기념일은 날짜에 동그라미로, 며칠 이어지는 일정은 긴 띠로 달력에 표시돼요.</p>
+        <div class="mini-cal" id="miniCal" role="group" aria-label="기념일 날짜 선택"></div>
+        <div class="anniv-editor" id="annivEditor">
+          <div class="anniv-date" id="annivDateLabel">날짜를 눌러 주세요</div>
+          <input id="annivInput" type="text" maxlength="30" placeholder="예: 엄마 생신, 가족 여행" autocomplete="off" disabled>
+          <div class="anniv-actions">
+            <button class="btn btn-primary" id="annivSave" type="button" disabled>♥ 하트 남기기</button>
+            <button class="btn btn-ghost" id="annivDelete" type="button" hidden>지우기</button>
+          </div>
+          <p class="anniv-msg" id="annivMsg" role="status"></p>
+        </div>
+        <ul class="anniv-list" id="annivList" hidden></ul>
+      </section>
+
+      <!-- 4. 저장 -->
+      <section class="panel save-panel" id="savePanel">
+        <div class="panel-head"><span class="step" aria-hidden="true">4</span><h2>단톡방에 보낼 이미지</h2></div>
+        <p class="panel-desc">사진·계절 장식·인생 한 구절·2027년 달력을 한 장으로 합쳤어요. 아래 버튼을 누르면 저장하거나 공유할 수 있어요.</p>
+        <button class="btn-save" id="saveBtn" type="button">
+          <span aria-hidden="true">💬</span><span id="saveBtnLabel">단톡방 공유 이미지 저장</span>
+        </button>
+        <p class="save-status" id="saveStatus" role="status"></p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">2027 가족 감성 달력 · 맛보기</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     상수와 데이터
+     ========================================================= */
+  const YEAR = 2027;
+  const W = 1080;
+  const H = 1440;
+  const PHOTO_H = 800;
+
+  const SEASONS = {
+    spring: { key: 'spring', name: '봄', tone: '벚꽃 톤', feel: '분홍빛 따뜻함', months: [3, 4, 5], dot: '#EF96AD', grad: 'linear-gradient(135deg,#FFE4EC 0%,#F7B7C9 55%,#B9D9A8 100%)', ink: '#B8506E' },
+    summer: { key: 'summer', name: '여름', tone: '청량 톤', feel: '파랗고 시원함', months: [6, 7, 8], dot: '#4FB3DA', grad: 'linear-gradient(135deg,#D3F2FC 0%,#7BCBE8 55%,#44A98A 100%)', ink: '#237FA8' },
+    autumn: { key: 'autumn', name: '가을', tone: '노을 톤', feel: '주황빛 단풍', months: [9, 10, 11], dot: '#E28A48', grad: 'linear-gradient(135deg,#FFE2AD 0%,#F2A05C 55%,#C1543A 100%)', ink: '#B4553A' },
+    winter: { key: 'winter', name: '겨울', tone: '눈 톤', feel: '포근한 눈빛', months: [12, 1, 2], dot: '#8FAFD3', grad: 'linear-gradient(135deg,#EEF5FC 0%,#BDD0E5 55%,#7E9ABF 100%)', ink: '#4E6F97' }
+  };
+  const SEASON_ORDER = ['spring', 'summer', 'autumn', 'winter'];
+
+  function seasonOfMonth(m) {
+    if (m >= 3 && m <= 5) return 'spring';
+    if (m >= 6 && m <= 8) return 'summer';
+    if (m >= 9 && m <= 11) return 'autumn';
+    return 'winter';
+  }
+
+  // 2027년 대한민국 관공서 공휴일 (2027년 월력요항 · 관공서의 공휴일에 관한 규정 기준)
+  const HOLIDAYS = {
+    '2027-01-01': '신정',
+    '2027-02-06': '설 연휴',
+    '2027-02-07': '설날',
+    '2027-02-08': '설 연휴',
+    '2027-02-09': '대체공휴일',
+    '2027-03-01': '삼일절',
+    '2027-05-01': '노동절',
+    '2027-05-03': '대체공휴일',
+    '2027-05-05': '어린이날',
+    '2027-05-13': '부처님오신날',
+    '2027-06-06': '현충일',
+    '2027-07-17': '제헌절',
+    '2027-07-19': '대체공휴일',
+    '2027-08-15': '광복절',
+    '2027-08-16': '대체공휴일',
+    '2027-09-14': '추석 연휴',
+    '2027-09-15': '추석',
+    '2027-09-16': '추석 연휴',
+    '2027-10-03': '개천절',
+    '2027-10-04': '대체공휴일',
+    '2027-10-09': '한글날',
+    '2027-10-11': '대체공휴일',
+    '2027-12-25': '성탄절',
+    '2027-12-27': '대체공휴일'
+  };
+
+  const QUOTES = {
+    1: [
+      { t: '2027년 새해, 우리 가족 모두 건강하고 웃는 일만 가득하길.', s: '가족 달력 한마디' },
+      { t: '시작이 반이다. 마음먹은 오늘, 이미 절반은 이룬 셈이에요.', s: '속담' },
+      { t: '천 리 길도 한 걸음부터.', s: '속담' },
+      { t: '새해의 첫 문을 활짝 열어요. 올 한 해, 천천히 그리고 힘차게.', s: '가족 달력 한마디' }
+    ],
+    2: [
+      { t: '가까이 있는 사람에게 먼저 따뜻하게 말해요.', s: '가족 달력 한마디' },
+      { t: '겨울이 가면 봄이 온다.', s: '속담' },
+      { t: '설날처럼 웃는 날이 한 해 가득하길.', s: '가족 달력 한마디' },
+      { t: '웃는 얼굴에 침 못 뱉는다.', s: '속담' }
+    ],
+    3: [
+      { t: '먼저 핀 꽃이 봄을 알려요.', s: '가족 달력 한마디' },
+      { t: '꽃샘추위가 있어 봄꽃이 더 반가워요.', s: '가족 달력 한마디' },
+      { t: '낙숫물이 댓돌을 뚫는다.', s: '속담' },
+      { t: '새 학기, 새 봄, 새 마음으로 가볍게 출발해요.', s: '가족 달력 한마디' }
+    ],
+    4: [
+      { t: '꽃비 내리는 길, 오늘은 천천히 걸어 보세요.', s: '가족 달력 한마디' },
+      { t: '봄바람에 마음도 가볍게 날아요.', s: '가족 달력 한마디' },
+      { t: '오늘 피는 꽃을 보세요. 내일은 오늘을 그리워합니다.', s: '가족 달력 한마디' },
+      { t: '티끌 모아 태산.', s: '속담' }
+    ],
+    5: [
+      { t: '고맙다는 말 한마디, 오늘 가장 예쁜 선물.', s: '가족 달력 한마디' },
+      { t: '어린이처럼 작은 일에 크게 웃어요.', s: '가족 달력 한마디' },
+      { t: '부모의 사랑은 길을 잃지 않는 등대.', s: '가족 달력 한마디' },
+      { t: '가는 말이 고와야 오는 말이 곱다.', s: '속담' }
+    ],
+    6: [
+      { t: '비 온 뒤에 땅이 굳어진다.', s: '속담' },
+      { t: '지난날을 기억하는 사람이 오늘을 더 소중히 산다.', s: '가족 달력 한마디' },
+      { t: '여름의 문턱, 시원한 물 한 잔의 여유.', s: '가족 달력 한마디' },
+      { t: '고생 끝에 낙이 온다.', s: '속담' }
+    ],
+    7: [
+      { t: '가장 뜨거운 날일수록 마음은 시원하게.', s: '가족 달력 한마디' },
+      { t: '열 번 찍어 안 넘어가는 나무 없다.', s: '속담' },
+      { t: '여름밤 별은 작아도 제 빛으로 빛난다.', s: '가족 달력 한마디' },
+      { t: '땀 흘린 자리에는 반드시 꽃이 핀다.', s: '가족 달력 한마디' }
+    ],
+    8: [
+      { t: '빛나는 것보다 오래가는 것을 소중히 여겨요.', s: '가족 달력 한마디' },
+      { t: '쥐구멍에도 볕 들 날 있다.', s: '속담' },
+      { t: '한여름 그늘 한 점, 서로가 되어 주세요.', s: '가족 달력 한마디' },
+      { t: '가을이 오면 여름의 땀방울이 열매가 됩니다.', s: '가족 달력 한마디' }
+    ],
+    9: [
+      { t: '보름달처럼 풍성한 한가위 보내세요.', s: '가족 달력 한마디' },
+      { t: '한가위에는 송편처럼 달콤한 소식만 가득하길.', s: '가족 달력 한마디' },
+      { t: '천천히 가도 함께 가면 멀리 간다.', s: '속담' },
+      { t: '온 가족 웃음이 한가위만 같아라.', s: '속담' }
+    ],
+    10: [
+      { t: '하늘은 높고 마음도 넉넉해지는 계절.', s: '가족 달력 한마디' },
+      { t: '백지장도 맞들면 낫다.', s: '속담' },
+      { t: '낙엽이 지면 새싹이 올 자리가 생긴다.', s: '가족 달력 한마디' },
+      { t: '오늘 걷는 한 걸음이 내일의 길이 된다.', s: '가족 달력 한마디' }
+    ],
+    11: [
+      { t: '감사는 마음에 두면 흐려지고, 말로 하면 오래 남는다.', s: '가족 달력 한마디' },
+      { t: '잘 자란 나무일수록 나이테가 깊다.', s: '가족 달력 한마디' },
+      { t: '첫 추위엔 따뜻한 한마디를 건네요.', s: '가족 달력 한마디' },
+      { t: '우물을 파도 한 우물을 파라.', s: '속담' }
+    ],
+    12: [
+      { t: '한 해를 돌아보면 작은 것들이 반짝입니다.', s: '가족 달력 한마디' },
+      { t: '겨울 나무는 뿌리로 봄을 준비한다.', s: '가족 달력 한마디' },
+      { t: '동짓달 긴 밤, 가족과 나누는 이야기가 불을 밝혀요.', s: '가족 달력 한마디' },
+      { t: '성탄절, 만나는 사람마다 따뜻한 인사 나눠요.', s: '가족 달력 한마디' }
+    ]
+  };
+
+  const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+
+  const F_SERIF = "'Hahmlet', 'Noto Serif CJK KR', 'Noto Serif KR', 'Nanum Myeongjo', Georgia, serif";
+  const F_SANS = "'Pretendard', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif";
+  const F_JUA = "'Jua', 'Pretendard', sans-serif";
+
+  const SCRIM_RGB = {
+    spring: [52, 22, 30],
+    summer: [8, 32, 46],
+    autumn: [42, 20, 10],
+    winter: [14, 26, 46]
+  };
+
+  const FILTERS = {
+    spring: { sat: 0.95, con: 1.00, bri: 0.055, tr: 1.06, tg: 1.00, tb: 1.03, sha: 0.15, sr: 0.84, sg: 0.68, sb: 0.72 },
+    summer: { sat: 1.20, con: 1.05, bri: 0.050, tr: 0.95, tg: 1.02, tb: 1.06, sha: 0.10, sr: 0.56, sg: 0.73, sb: 0.85 },
+    autumn: { sat: 1.08, con: 1.07, bri: 0.020, tr: 1.13, tg: 1.01, tb: 0.83, sha: 0.17, sr: 0.60, sg: 0.38, sb: 0.24 },
+    winter: { sat: 0.82, con: 0.97, bri: 0.085, tr: 1.00, tg: 1.03, tb: 1.08, sha: 0.16, sr: 0.72, sg: 0.80, sb: 0.92 }
+  };
+
+  /* =========================================================
+     작은 도우미
+     ========================================================= */
+  function $(id) { return document.getElementById(id); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dkey(m, d) { return YEAR + '-' + pad2(m) + '-' + pad2(d); }
+  function monthInfo(m) {
+    const startDow = new Date(YEAR, m - 1, 1).getDay();
+    const days = new Date(YEAR, m, 0).getDate();
+    return { startDow: startDow, days: days, rows: Math.ceil((startDow + days) / 7) };
+  }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  const K = {
+    photo: function (m) { return 'photo:' + YEAR + '-' + pad2(m); },
+    season: function (m) { return 'season:' + YEAR + '-' + pad2(m); },
+    quote: function (m) { return 'quote:' + YEAR + '-' + pad2(m); },
+    custom: function (m) { return 'custom:' + YEAR + '-' + pad2(m); },
+    anniv: function (m, d) { return 'anniv:' + YEAR + '-' + pad2(m) + '-' + pad2(d); },
+    photoPos: function (m) { return 'photoPos:' + YEAR + '-' + pad2(m); },
+    photoTone: function (m) { return 'photoTone:' + YEAR + '-' + pad2(m); },
+    month: 'cal:month'
+  };
+
+  const store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* =========================================================
+     상태
+     ========================================================= */
+  const state = {
+    month: 1,
+    season: {},
+    quoteIdx: {},
+    custom: {},
+    photoData: {},
+    photoPos: {},
+    photoTone: {},
+    photoMemoryOnly: {},
+    anniv: {},
+    selectedDate: null
+  };
+  const photoCache = {}; // month -> { data, img, ready, filtered, fkey }
+  let redrawTimer = null;
+  let redrawVersion = 0;
+  let annivMsgTimer = null;
+
+  function initMonth() {
+    let m = 1;
+    try {
+      const sv = sessionStorage.getItem(K.month);
+      if (sv) m = parseInt(sv, 10);
+    } catch (e) {}
+    if (!(m >= 1 && m <= 12)) m = 1;
+    state.month = m;
+  }
+
+  function loadAllState() {
+    for (let m = 1; m <= 12; m++) {
+      const sv = store.get(K.season(m));
+      state.season[m] = (sv && SEASONS[sv]) ? sv : seasonOfMonth(m);
+      const qv = parseInt(store.get(K.quote(m)), 10);
+      state.quoteIdx[m] = (qv >= 0 && qv < QUOTES[m].length) ? qv : 0;
+      state.custom[m] = store.get(K.custom(m)) || '';
+      state.photoData[m] = store.get(K.photo(m)) || null;
+      const pv = store.get(K.photoPos(m));
+      state.photoPos[m] = (pv === 'top' || pv === 'bottom' || pv === 'center') ? pv : 'center';
+      // 사진 색감은 기본이 '올린 그대로(원본)' — 계절 톤은 은은하게 고른 경우에만 입힌다
+      state.photoTone[m] = store.get(K.photoTone(m)) === 'soft' ? 'soft' : 'original';
+      state.photoMemoryOnly[m] = false;
+    }
+    loadAnniv(state.month);
+  }
+
+  function loadAnniv(m) {
+    state.anniv = {};
+    const days = monthInfo(m).days;
+    for (let d = 1; d <= days; d++) {
+      const v = store.get(K.anniv(m, d));
+      if (v != null && v !== '') state.anniv[d] = v;
+    }
+  }
+
+  function spanColorIdx(sp) {
+    const key = (sp.kind || 'anniv') + '|' + sp.title + '|' + (sp.dateStart || '');
+    let h = 2166136261;
+    for (let i = 0; i < key.length; i++) {
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return (h >>> 0) % 4;
+  }
+
+  /* 이 달의 달력 표시를 한 번에 계산한다.
+     - spans: 2일 이상 이어지는 일정(사용자가 연속으로 남긴 기념일) → 긴 띠
+     - circles: 하루짜리 기념일(직접 남긴 기념일) → 동그라미 */
+  function monthMarks(m) {
+    const info = monthInfo(m);
+    const days = info.days;
+    const firstKey = dkey(m, 1);
+    const lastKey = dkey(m, days);
+    const spans = [];
+    const annivCover = {};
+
+    // 사용자가 연속 날짜에 같은 제목으로 직접 남긴 기념일
+    let runStart = null, runTitle = '';
+    for (let d = 1; d <= days + 1; d++) {
+      const t = d <= days ? String(state.anniv[d] || '').replace(/\s+/g, ' ').trim() : '';
+      if (runStart != null && d <= days && t === runTitle) continue;
+      if (runStart != null) {
+        const endD = d - 1;
+        if (endD > runStart) {
+          spans.push({
+            kind: 'anniv', title: runTitle, startDay: runStart, endDay: endD,
+            dateStart: dkey(m, runStart), dateEnd: dkey(m, endD),
+            continuesBefore: false, continuesAfter: false
+          });
+          for (let x = runStart; x <= endD; x++) annivCover[x] = true;
+        }
+        runStart = null; runTitle = '';
+      }
+      if (d <= days && t) { runStart = d; runTitle = t; }
+    }
+
+    spans.sort(function (a, b) {
+      if (a.startDay !== b.startDay) return a.startDay - b.startDay;
+      if (a.endDay !== b.endDay) return a.endDay - b.endDay;
+      if (a.kind !== b.kind) return a.kind < b.kind ? -1 : 1;
+      return a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
+    });
+
+    // 하루짜리 기념일
+    const circles = {};
+    for (let d = 1; d <= days; d++) {
+      if (state.anniv[d] && !annivCover[d]) {
+        (circles[d] = circles[d] || {}).anniv = String(state.anniv[d]);
+      }
+    }
+
+    // 미니 달력용 날짜별 띠 표시
+    const daySpan = {}, spanRowStart = {}, spanRowEnd = {};
+    spans.forEach(function (sp, si) {
+      for (let d = sp.startDay; d <= sp.endDay; d++) {
+        if (daySpan[d] == null) daySpan[d] = si;
+      }
+    });
+    for (let d = 1; d <= days; d++) {
+      if (daySpan[d] == null) continue;
+      const dow = (info.startDow + d - 1) % 7;
+      spanRowStart[d] = (dow === 0) || (daySpan[d - 1] !== daySpan[d]);
+      spanRowEnd[d] = (dow === 6) || (daySpan[d + 1] !== daySpan[d]);
+    }
+
+    return { m: m, info: info, days: days, spans: spans, circles: circles, daySpan: daySpan, spanRowStart: spanRowStart, spanRowEnd: spanRowEnd };
+  }
+
+  /* =========================================================
+     UI 렌더링
+     ========================================================= */
+  function renderMonthStrip() {
+    const strip = $('monthStrip');
+    strip.innerHTML = '';
+    for (let m = 1; m <= 12; m++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'month-chip' + (m === state.month ? ' active' : '');
+      btn.setAttribute('aria-pressed', m === state.month ? 'true' : 'false');
+      btn.setAttribute('aria-label', YEAR + '년 ' + m + '월 보기');
+      btn.dataset.month = String(m);
+      btn.innerHTML = '<span class="chip-dot" aria-hidden="true" style="background:' + SEASONS[seasonOfMonth(m)].dot + '"></span>' + m + '월';
+      btn.addEventListener('click', function () { setMonth(m); });
+      strip.appendChild(btn);
+    }
+  }
+
+  function renderPhotoUI() {
+    const m = state.month;
+    const has = !!state.photoData[m];
+    $('photoBtnLabel').textContent = has ? '사진 바꾸기' : '우리 가족 사진 올리기';
+    $('photoClear').hidden = !has;
+    $('photoPosRow').hidden = !has;
+    if ($('photoToneRow')) $('photoToneRow').hidden = !has;
+    const hit = $('photoHit');
+    if (hit) {
+      hit.classList.toggle('has-photo', has);
+      $('photoHitLabel').textContent = has ? '눌러서 사진 바꾸기' : '눌러서 사진 넣기';
+      hit.setAttribute('aria-label', has ? '이 달 가족 사진 바꾸기 (사진 고르기)' : '이 달 가족 사진 넣기 (사진 고르기)');
+    }
+    const segBtns = $('photoPosSeg').querySelectorAll('button');
+    for (let i = 0; i < segBtns.length; i++) {
+      const on = segBtns[i].getAttribute('data-pos') === state.photoPos[m];
+      segBtns[i].classList.toggle('active', on);
+      segBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    const tone = state.photoTone[m] === 'soft' ? 'soft' : 'original';
+    const toneBtns = $('photoToneSeg').querySelectorAll('button');
+    for (let i = 0; i < toneBtns.length; i++) {
+      const on = toneBtns[i].getAttribute('data-tone') === tone;
+      toneBtns[i].classList.toggle('active', on);
+      toneBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    const msg = $('photoMsg');
+    if (!has) {
+      msg.textContent = '사진 없이도 이 달의 계절 그림이 기본으로 들어가 있어요. 위 달력 그림을 눌러 사진을 넣어 보세요. 사진은 이 달에만 저장돼요.';
+    } else if (state.photoMemoryOnly[m]) {
+      msg.textContent = '사진이 커서 이 화면에만 보여요. 다시 열면 계절 그림으로 보일 수 있어요.';
+    } else if (tone === 'soft') {
+      msg.textContent = '올린 사진에 이 달의 계절 색감을 은은하게만 입혔어요.';
+    } else {
+      msg.textContent = '올린 사진 그대로, 원본 색감으로 깨끗하게 들어가 있어요.';
+    }
+  }
+
+  function renderSeasonUI() {
+    const m = state.month;
+    const cur = state.season[m];
+    const grid = $('seasonGrid');
+    grid.innerHTML = '';
+    SEASON_ORDER.forEach(function (k) {
+      const s = SEASONS[k];
+      const active = k === cur;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'season-btn' + (active ? ' active' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', active ? 'true' : 'false');
+      b.setAttribute('aria-label', s.name + ' ' + s.tone + ', ' + s.feel);
+      b.innerHTML = '<span class="swatch" aria-hidden="true" style="background:' + s.grad + '"></span>' +
+        '<span class="season-txt"><b>' + s.name + ' ' + s.tone + '</b><small>' + s.feel + '</small></span>' +
+        '<span class="check" aria-hidden="true">✓</span>';
+      b.addEventListener('click', function () {
+        if (state.season[m] === k) return;
+        state.season[m] = k;
+        store.set(K.season(m), k);
+        renderSeasonUI();
+        redrawCard();
+      });
+      grid.appendChild(b);
+    });
+    const naturalKey = seasonOfMonth(m);
+    const natural = SEASONS[naturalKey];
+    if (state.photoData[m]) {
+      $('seasonHint').textContent = state.photoTone[m] === 'soft'
+        ? ('사진에 은은하게 · 글씨 색 ' + SEASONS[cur].name)
+        : ('사진은 원본 그대로 · 글씨 색 ' + SEASONS[cur].name);
+    } else {
+      $('seasonHint').textContent = cur === naturalKey
+        ? ('이 달 기본 감성 · ' + natural.name)
+        : ('기본 ' + natural.name + ' 대신 ' + SEASONS[cur].name + ' 감성');
+    }
+    $('seasonBadge').textContent = SEASONS[cur].name + ' · ' + SEASONS[cur].tone;
+  }
+
+  function activeQuote(m) {
+    const custom = (state.custom[m] || '').trim();
+    if (custom) return { text: custom, source: '우리 가족 한마디', custom: true };
+    const idx = state.quoteIdx[m] || 0;
+    const q = QUOTES[m][idx] || QUOTES[m][0];
+    return { text: q.t, source: q.s, custom: false };
+  }
+
+  function renderQuoteUI() {
+    const m = state.month;
+    const hasCustom = (state.custom[m] || '').trim().length > 0;
+    const list = $('quoteList');
+    list.innerHTML = '';
+    QUOTES[m].forEach(function (q, i) {
+      const active = !hasCustom && i === state.quoteIdx[m];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quote-btn' + (active ? ' active' : '');
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      b.innerHTML = '<span class="qmark" aria-hidden="true">“</span>' +
+        '<span class="qbody"><span class="qtext">' + escapeHtml(q.t) + '</span>' +
+        '<span class="qsrc">— ' + escapeHtml(q.s) + '</span></span>' +
+        '<span class="qcheck" aria-hidden="true">✓</span>';
+      b.addEventListener('click', function () { chooseQuote(i); });
+      list.appendChild(b);
+    });
+    syncCustomUI();
+  }
+
+  function chooseQuote(i) {
+    const m = state.month;
+    state.quoteIdx[m] = i;
+    store.set(K.quote(m), String(i));
+    if ((state.custom[m] || '') !== '') {
+      state.custom[m] = '';
+      store.del(K.custom(m));
+    }
+    renderQuoteUI();
+    redrawCard();
+  }
+
+  function syncCustomUI() {
+    const m = state.month;
+    const input = $('customInput');
+    input.value = state.custom[m] || '';
+    updateCustomCount();
+    const hasCustom = (state.custom[m] || '').trim().length > 0;
+    $('customBadge').hidden = !hasCustom;
+    const btns = $('quoteList').querySelectorAll('.quote-btn');
+    for (let i = 0; i < btns.length; i++) {
+      const active = !hasCustom && i === state.quoteIdx[m];
+      btns[i].classList.toggle('active', active);
+      btns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  }
+
+  function updateCustomCount() {
+    const v = $('customInput').value || '';
+    $('customCount').textContent = v.length + ' / 90';
+    $('customClear').hidden = v.length === 0;
+  }
+
+  function renderMiniCal() {
+    const m = state.month;
+    const info = monthInfo(m);
+    const marks = monthMarks(m);
+    const parts = [];
+    WEEK.forEach(function (w, i) {
+      parts.push('<div class="mc-wd' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '" aria-hidden="true">' + w + '</div>');
+    });
+    for (let i = 0; i < info.startDow; i++) parts.push('<div class="mc-pad" aria-hidden="true"></div>');
+    for (let d = 1; d <= info.days; d++) {
+      const dow = (info.startDow + d - 1) % 7;
+      const hol = HOLIDAYS[dkey(m, d)];
+      const circle = marks.circles[d] || null;
+      const si = marks.daySpan[d];
+      const span = si != null ? marks.spans[si] : null;
+      const memo = circle && circle.anniv ? circle.anniv : null;
+      const cls = ['mc-day'];
+      if (hol || dow === 0) cls.push('hol');
+      if (dow === 6) cls.push('sat');
+      if (span) {
+        cls.push('in-span', 'span-c' + spanColorIdx(span));
+        if (marks.spanRowStart[d]) cls.push('span-row-start');
+        if (marks.spanRowEnd[d]) cls.push('span-row-end');
+      }
+      if (memo) {
+        cls.push('has-ring', 'ring-anniv');
+      }
+      if (state.selectedDate === d) cls.push('sel');
+      const bits = [m + '월 ' + d + '일 ' + WEEK[dow] + '요일'];
+      if (hol) bits.push(hol);
+      if (span) bits.push('연속 일정: ' + span.title);
+      if (memo) bits.push('기념일: ' + memo);
+      parts.push(
+        '<button type="button" class="' + cls.join(' ') + '" data-day="' + d + '" aria-label="' + escapeHtml(bits.join(', ')) + '"' +
+        (state.selectedDate === d ? ' aria-current="date"' : '') + '>' +
+        '<span class="mc-num">' + d + '</span>' +
+        (hol ? '<span class="mc-dot" aria-hidden="true"></span>' : '') +
+        '</button>'
+      );
+    }
+    $('miniCal').innerHTML = parts.join('');
+  }
+
+  function renderAnnivEditor() {
+    const m = state.month;
+    const d = state.selectedDate;
+    const label = $('annivDateLabel');
+    const input = $('annivInput');
+    const save = $('annivSave');
+    const del = $('annivDelete');
+    if (annivMsgTimer) { clearTimeout(annivMsgTimer); annivMsgTimer = null; }
+    $('annivMsg').textContent = '';
+    if (!d) {
+      label.textContent = '날짜를 눌러 주세요';
+      input.value = '';
+      input.disabled = true;
+      save.disabled = true;
+      save.textContent = '♥ 하트 남기기';
+      del.hidden = true;
+      return;
+    }
+    const dow = new Date(YEAR, m - 1, d).getDay();
+    const hol = HOLIDAYS[dkey(m, d)];
+    label.textContent = m + '월 ' + d + '일 (' + WEEK[dow] + ')' + (hol ? ' · ' + hol : '');
+    input.disabled = false;
+    input.value = state.anniv[d] || '';
+    save.disabled = false;
+    save.textContent = state.anniv[d] ? '♥ 하트 고치기' : '♥ 하트 남기기';
+    del.hidden = !state.anniv[d];
+  }
+
+  function renderAnnivList() {
+    const m = state.month;
+    const list = $('annivList');
+    const days = Object.keys(state.anniv).map(Number).sort(function (a, b) { return a - b; });
+    if (!days.length) {
+      list.innerHTML = '';
+      list.hidden = true;
+      return;
+    }
+    list.hidden = false;
+    list.innerHTML = days.map(function (d) {
+      const dow = new Date(YEAR, m - 1, d).getDay();
+      return '<li><button type="button" class="anniv-item" data-day="' + d + '">' +
+        '<span class="ai-heart" aria-hidden="true">♥</span>' +
+        '<span class="ai-date">' + m + '월 ' + d + '일 (' + WEEK[dow] + ')</span>' +
+        '<span class="ai-memo">' + escapeHtml(state.anniv[d]) + '</span>' +
+        '</button></li>';
+    }).join('');
+  }
+
+  function flashAnniv(text) {
+    const el = $('annivMsg');
+    el.textContent = text;
+    if (annivMsgTimer) clearTimeout(annivMsgTimer);
+    annivMsgTimer = setTimeout(function () { el.textContent = ''; annivMsgTimer = null; }, 4500);
+  }
+
+  function selectDate(d, shouldScroll) {
+    state.selectedDate = d;
+    renderMiniCal();
+    renderAnnivEditor();
+    if (shouldScroll) {
+      try { $('annivEditor').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    }
+  }
+
+  function onSaveAnniv() {
+    const m = state.month;
+    const d = state.selectedDate;
+    if (!d) return;
+    const val = ($('annivInput').value || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+    if (!val) {
+      if (state.anniv[d]) { onDeleteAnniv(); return; }
+      flashAnniv('한 줄 메모를 먼저 적어 주세요.');
+      return;
+    }
+    state.anniv[d] = val;
+    store.set(K.anniv(m, d), val);
+    renderMiniCal();
+    renderAnnivList();
+    renderAnnivEditor();
+    redrawCard();
+    flashAnniv(m + '월 ' + d + '일, 하트를 남겼어요 ♥');
+  }
+
+  function onDeleteAnniv() {
+    const m = state.month;
+    const d = state.selectedDate;
+    if (!d) return;
+    if (state.anniv[d]) {
+      delete state.anniv[d];
+      store.del(K.anniv(m, d));
+    }
+    renderMiniCal();
+    renderAnnivList();
+    renderAnnivEditor();
+    redrawCard();
+    flashAnniv('기념일을 지웠어요.');
+  }
+
+  function updateCanvasLabel() {
+    const s = SEASONS[state.season[state.month]];
+    $('card').setAttribute('aria-label', YEAR + '년 ' + state.month + '월 가족 달력 카드 미리보기 (' + s.name + ' ' + s.tone + ')');
+  }
+
+  function setMonth(m) {
+    if (m === state.month) return;
+    const old = state.month;
+    state.month = m;
+    try { sessionStorage.setItem(K.month, String(m)); } catch (e) {}
+    state.selectedDate = null;
+    // 다른 달의 필터 캔버스는 메모리에서 비워 둔다
+    Object.keys(photoCache).forEach(function (k) {
+      if (Number(k) !== m && photoCache[k]) photoCache[k].filtered = null;
+    });
+    loadAnniv(m);
+    renderMonthStrip();
+    renderPhotoUI();
+    renderSeasonUI();
+    renderQuoteUI();
+    renderMiniCal();
+    renderAnnivEditor();
+    renderAnnivList();
+    updateCanvasLabel();
+    redrawCard();
+  }
+
+  /* =========================================================
+     사진 처리
+     ========================================================= */
+  // 올린 사진을 화면·PNG에서 선명하게 보이도록 크게 담고, 저장 공간이 모자랄 만큼 무거우면 한 단계 줄인다
+  function encodePhoto(img, max, quality) {
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    const scale = Math.min(1, max / iw, max / ih);
+    const cw = Math.max(1, Math.round(iw * scale));
+    const ch = Math.max(1, Math.round(ih * scale));
+    const c = document.createElement('canvas');
+    c.width = cw; c.height = ch;
+    const x = c.getContext('2d');
+    try { x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; } catch (e) {}
+    x.fillStyle = '#F6EFE2';
+    x.fillRect(0, 0, cw, ch);
+    x.drawImage(img, 0, 0, cw, ch);
+    return c.toDataURL('image/jpeg', quality);
+  }
+
+  function compressPhoto(img) {
+    let data = encodePhoto(img, 1440, 0.85);
+    if (data.length > 300000) data = encodePhoto(img, 1280, 0.74);
+    return data;
+  }
+
+  function ensurePhotoImage(m) {
+    const data = state.photoData[m];
+    if (!data) return null;
+    let entry = photoCache[m];
+    if (!entry || entry.data !== data) {
+      const img = new Image();
+      entry = { data: data, img: img, ready: false, filtered: null, fkey: null };
+      photoCache[m] = entry;
+      img.onload = function () {
+        entry.ready = true;
+        if (state.month === m) redrawCard();
+      };
+      img.onerror = function () { entry.ready = false; };
+      img.src = data;
+    }
+    return entry;
+  }
+
+  function drawCover(g, img, w, h, pos) {
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    const s = Math.max(w / iw, h / ih);
+    const dw = iw * s, dh = ih * s;
+    const dx = (w - dw) / 2;
+    let dy;
+    if (dh <= h + 1) {
+      dy = (h - dh) / 2;
+    } else if (pos === 'top') {
+      dy = (h - dh) * 0.12;
+    } else if (pos === 'bottom') {
+      dy = (h - dh) * 0.88;
+    } else {
+      // 세로 사진은 얼굴이 잘리지 않게 위쪽을 살짝 남긴다
+      dy = (ih / iw > 1.12) ? (h - dh) * 0.30 : (h - dh) * 0.5;
+    }
+    g.drawImage(img, dx, dy, dw, dh);
+  }
+
+  function applyFilter(g, w, h, key, strength) {
+    const P = FILTERS[key];
+    // strength 1 = 계절 톤 그대로, 0.4쯤 = 아주 은은하게. 기본 사진에는 쓰지 않는다
+    const k = (strength == null) ? 1 : Math.max(0, Math.min(1, strength));
+    const mix = function (v, base) { return base + (v - base) * k; };
+    const im = g.getImageData(0, 0, w, h);
+    const d = im.data;
+    const sat = mix(P.sat, 1), con = mix(P.con, 1), bri = mix(P.bri, 0), tr = mix(P.tr, 1), tg = mix(P.tg, 1), tb = mix(P.tb, 1), sha = mix(P.sha, 0), sr = P.sr, sg = P.sg, sb = P.sb;
+    for (let i = 0; i < d.length; i += 4) {
+      let r = d[i] / 255, gg = d[i + 1] / 255, b = d[i + 2] / 255;
+      const l = 0.299 * r + 0.587 * gg + 0.114 * b;
+      r = l + (r - l) * sat; gg = l + (gg - l) * sat; b = l + (b - l) * sat;
+      r = (r - 0.5) * con + 0.5 + bri; gg = (gg - 0.5) * con + 0.5 + bri; b = (b - 0.5) * con + 0.5 + bri;
+      r *= tr; gg *= tg; b *= tb;
+      const sh = Math.pow(1 - l, 1.7) * sha;
+      r = r * (1 - sh) + sr * sh; gg = gg * (1 - sh) + sg * sh; b = b * (1 - sh) + sb * sh;
+      d[i] = r <= 0 ? 0 : (r >= 1 ? 255 : r * 255);
+      d[i + 1] = gg <= 0 ? 0 : (gg >= 1 ? 255 : gg * 255);
+      d[i + 2] = b <= 0 ? 0 : (b >= 1 ? 255 : b * 255);
+    }
+    g.putImageData(im, 0, 0);
+  }
+
+  const SOFT_TONE = 0.4; // '은은한 계절 톤'의 세기
+
+  function getPhotoCanvas(m, seasonKey) {
+    const entry = ensurePhotoImage(m);
+    if (!entry || !entry.ready) return null;
+    const pos = state.photoPos[m] || 'center';
+    const tone = state.photoTone[m] === 'soft' ? 'soft' : 'original';
+    const fkey = tone + '|' + seasonKey + '|' + pos + '|' + entry.data.length + '|' + entry.data.slice(-32);
+    if (entry.filtered && entry.fkey === fkey) return entry.filtered;
+    const off = document.createElement('canvas');
+    off.width = W; off.height = PHOTO_H;
+    const octx = off.getContext('2d');
+    octx.fillStyle = '#F1E7D8';
+    octx.fillRect(0, 0, W, PHOTO_H);
+    drawCover(octx, entry.img, W, PHOTO_H, pos);
+    // 기본은 올린 사진 그대로 — 색감 필터를 입히지 않는다
+    if (tone === 'soft') {
+      try {
+        applyFilter(octx, W, PHOTO_H, seasonKey, SOFT_TONE);
+      } catch (e) {}
+    }
+    // 사진 위에 올릴 글씨를 밝은 색으로 할지 어두운 색으로 할지: 문구가 놓이는 아래쪽 밝기를 잰다
+    try {
+      const id = octx.getImageData(0, 480, W, PHOTO_H - 480).data;
+      let sum = 0, n = 0;
+      for (let i = 0; i < id.length; i += 68) {
+        sum += 0.299 * id[i] + 0.587 * id[i + 1] + 0.114 * id[i + 2];
+        n++;
+      }
+      off.lum = n ? (sum / n / 255) : 0.5;
+    } catch (e) { off.lum = 0.5; }
+    entry.filtered = off;
+    entry.fkey = fkey;
+    return off;
+  }
+
+  /* =========================================================
+     캔버스 그리기 도우미
+     ========================================================= */
+  function rr(g, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + rad, y);
+    g.arcTo(x + w, y, x + w, y + h, rad);
+    g.arcTo(x + w, y + h, x, y + h, rad);
+    g.arcTo(x, y + h, x, y, rad);
+    g.arcTo(x, y, x + w, y, rad);
+    g.closePath();
+  }
+
+  function drawHeart(g, cx, cy, s, color) {
+    g.save();
+    g.translate(cx, cy);
+    g.beginPath();
+    g.moveTo(0, s * 0.95);
+    g.bezierCurveTo(-s * 1.05, s * 0.25, -s * 1.25, -s * 0.55, -s * 0.55, -s * 0.72);
+    g.bezierCurveTo(-s * 0.22, -s * 0.80, 0, -s * 0.52, 0, -s * 0.28);
+    g.bezierCurveTo(0, -s * 0.52, s * 0.22, -s * 0.80, s * 0.55, -s * 0.72);
+    g.bezierCurveTo(s * 1.25, -s * 0.55, s * 1.05, s * 0.25, 0, s * 0.95);
+    g.closePath();
+    g.fillStyle = color;
+    g.fill();
+    g.restore();
+  }
+
+  function drawPetal(g, x, y, len, wid, rot, color, alpha) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(rot || 0);
+    g.globalAlpha = (alpha == null ? 1 : alpha);
+    g.beginPath();
+    g.moveTo(0, -len / 2);
+    g.bezierCurveTo(wid, -len * 0.22, wid, len * 0.26, 0, len / 2);
+    g.bezierCurveTo(-wid, len * 0.26, -wid, -len * 0.22, 0, -len / 2);
+    g.closePath();
+    g.fillStyle = color;
+    g.fill();
+    g.restore();
+  }
+
+  function drawBlossom(g, x, y, r, rot, rnd) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(rot || 0);
+    const cols = ['#F9C2D1', '#FBD3DF', '#F5B0C4'];
+    for (let i = 0; i < 5; i++) {
+      g.save();
+      g.rotate(i * Math.PI * 2 / 5);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.bezierCurveTo(-r * 0.58, -r * 0.22, -r * 0.52, -r * 1.02, 0, -r * 1.05);
+      g.bezierCurveTo(r * 0.52, -r * 1.02, r * 0.58, -r * 0.22, 0, 0);
+      g.closePath();
+      g.fillStyle = cols[i % 3];
+      g.fill();
+      g.restore();
+    }
+    g.beginPath();
+    g.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+    g.fillStyle = '#E8839E';
+    g.fill();
+    g.beginPath();
+    g.arc(0, 0, r * 0.10, 0, Math.PI * 2);
+    g.fillStyle = '#FFE7A6';
+    g.fill();
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3 + 0.3;
+      g.beginPath();
+      g.arc(Math.cos(a) * r * 0.34, Math.sin(a) * r * 0.34, Math.max(1.2, r * 0.045), 0, Math.PI * 2);
+      g.fillStyle = 'rgba(255,240,190,0.9)';
+      g.fill();
+    }
+    g.restore();
+  }
+
+  function drawBranch(g, pts, width, color) {
+    g.save();
+    g.strokeStyle = color;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    g.lineWidth = width;
+    g.beginPath();
+    g.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      const my = (pts[i][1] + pts[i + 1][1]) / 2;
+      g.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+    }
+    const last = pts[pts.length - 1];
+    g.lineTo(last[0], last[1]);
+    g.stroke();
+    g.restore();
+  }
+
+  function drawCloud(g, x, y, s, color) {
+    g.save();
+    g.translate(x, y);
+    g.scale(s, s);
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(-70, 12, 40, 0, Math.PI * 2);
+    g.arc(-22, -14, 52, 0, Math.PI * 2);
+    g.arc(40, -4, 44, 0, Math.PI * 2);
+    g.arc(90, 16, 32, 0, Math.PI * 2);
+    g.rect(-70, 12, 162, 36);
+    g.fill();
+    g.restore();
+  }
+
+  function fillHill(g, baseY, amp, phase, color, freq, bottom) {
+    const b = (bottom == null ? 800 : bottom);
+    g.save();
+    g.beginPath();
+    g.moveTo(0, b);
+    g.lineTo(0, baseY + Math.sin(phase) * amp);
+    for (let x = 0; x <= 1080; x += 12) {
+      const y = baseY + Math.sin(x * freq + phase) * amp + Math.sin(x * freq * 2.3 + phase * 1.6) * amp * 0.35;
+      g.lineTo(x, y);
+    }
+    g.lineTo(1080, b);
+    g.closePath();
+    g.fillStyle = color;
+    g.fill();
+    g.restore();
+  }
+
+  function drawMaple(g, x, y, s, rot, color, alpha) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(rot || 0);
+    g.globalAlpha = (alpha == null ? 1 : alpha);
+    const pts = [
+      [0, -1], [0.20, -0.42], [0.56, -0.64], [0.48, -0.22], [1, -0.12], [0.52, 0.13],
+      [0.68, 0.52], [0.27, 0.37], [0.10, 0.72], [0, 0.45], [-0.10, 0.72], [-0.27, 0.37],
+      [-0.68, 0.52], [-0.52, 0.13], [-1, -0.12], [-0.48, -0.22], [-0.56, -0.64], [-0.20, -0.42]
+    ];
+    g.beginPath();
+    g.moveTo(pts[0][0] * s, pts[0][1] * s);
+    for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0] * s, pts[i][1] * s);
+    g.closePath();
+    g.fillStyle = color;
+    g.fill();
+    g.strokeStyle = color;
+    g.lineWidth = Math.max(1.5, s * 0.07);
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(0, s * 0.4);
+    g.lineTo(0, s * 0.82);
+    g.stroke();
+    g.strokeStyle = 'rgba(90,30,10,0.22)';
+    g.lineWidth = Math.max(1, s * 0.035);
+    g.beginPath();
+    g.moveTo(0, s * 0.2); g.lineTo(0, -s * 0.75);
+    g.moveTo(0, 0); g.lineTo(s * 0.72, -s * 0.06);
+    g.moveTo(0, 0); g.lineTo(-s * 0.72, -s * 0.06);
+    g.stroke();
+    g.restore();
+  }
+
+  function drawSnowflake(g, x, y, r, color) {
+    g.save();
+    g.translate(x, y);
+    g.strokeStyle = color;
+    g.lineWidth = Math.max(1.2, r * 0.12);
+    g.lineCap = 'round';
+    for (let i = 0; i < 3; i++) {
+      g.save();
+      g.rotate(i * Math.PI / 3);
+      g.beginPath();
+      g.moveTo(-r, 0); g.lineTo(r, 0);
+      g.stroke();
+      for (let s = -1; s <= 1; s += 2) {
+        g.beginPath();
+        g.moveTo(s * r * 0.55, 0); g.lineTo(s * r * 0.78, -r * 0.26);
+        g.moveTo(s * r * 0.55, 0); g.lineTo(s * r * 0.78, r * 0.26);
+        g.stroke();
+      }
+      g.restore();
+    }
+    g.restore();
+  }
+
+  function drawSailboat(g, x, y, s) {
+    g.save();
+    g.translate(x, y);
+    g.scale(s, s);
+    g.fillStyle = '#5A4638';
+    g.beginPath();
+    g.moveTo(-52, 0); g.lineTo(52, 0); g.lineTo(36, 20); g.lineTo(-38, 20);
+    g.closePath();
+    g.fill();
+    g.fillStyle = '#FFF8EC';
+    g.beginPath();
+    g.moveTo(-4, -6); g.lineTo(-4, -96); g.lineTo(-58, -6);
+    g.closePath();
+    g.fill();
+    g.fillStyle = '#F6E3C8';
+    g.beginPath();
+    g.moveTo(4, -12); g.lineTo(4, -78); g.lineTo(48, -12);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = '#FFF8EC';
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(0, 0); g.lineTo(0, -100);
+    g.stroke();
+    g.restore();
+  }
+
+  function drawPine(g, x, baseY, h, color) {
+    g.save();
+    g.fillStyle = '#6A5244';
+    g.fillRect(x - 5, baseY - 12, 10, 18);
+    const layers = [
+      { ay: baseY - h, by: baseY - h * 0.62, hw: h * 0.20 },
+      { ay: baseY - h * 0.83, by: baseY - h * 0.33, hw: h * 0.30 },
+      { ay: baseY - h * 0.58, by: baseY - 2, hw: h * 0.42 }
+    ];
+    for (let i = 0; i < layers.length; i++) {
+      const L = layers[i];
+      g.beginPath();
+      g.moveTo(x, L.ay);
+      g.lineTo(x - L.hw, L.by);
+      g.lineTo(x + L.hw, L.by);
+      g.closePath();
+      g.fillStyle = color;
+      g.fill();
+      // snow cap
+      g.beginPath();
+      g.moveTo(x, L.ay - 2);
+      g.lineTo(x - L.hw * 0.55, L.ay + (L.by - L.ay) * 0.44);
+      g.lineTo(x - L.hw * 0.2, L.ay + (L.by - L.ay) * 0.36);
+      g.lineTo(x, L.ay + (L.by - L.ay) * 0.52);
+      g.lineTo(x + L.hw * 0.2, L.ay + (L.by - L.ay) * 0.36);
+      g.lineTo(x + L.hw * 0.55, L.ay + (L.by - L.ay) * 0.44);
+      g.closePath();
+      g.fillStyle = 'rgba(255,255,255,0.93)';
+      g.fill();
+    }
+    g.restore();
+  }
+
+  function drawHouse(g, cx, groundY) {
+    const w = 176, h = 104;
+    const glow = g.createRadialGradient(cx, groundY - h + 58, 6, cx, groundY - h + 58, 175);
+    glow.addColorStop(0, 'rgba(255,208,120,0.55)');
+    glow.addColorStop(1, 'rgba(255,208,120,0)');
+    g.fillStyle = glow;
+    g.fillRect(cx - 210, groundY - 280, 420, 340);
+
+    g.fillStyle = '#8B5B45';
+    g.fillRect(cx - w / 2, groundY - h, w, h);
+    g.strokeStyle = 'rgba(70,40,25,0.28)';
+    g.lineWidth = 2;
+    for (let i = 1; i < 4; i++) {
+      g.beginPath();
+      g.moveTo(cx - w / 2, groundY - h + i * h / 4);
+      g.lineTo(cx + w / 2, groundY - h + i * h / 4);
+      g.stroke();
+    }
+    // snow roof
+    g.beginPath();
+    g.moveTo(cx - w / 2 - 22, groundY - h + 6);
+    g.lineTo(cx, groundY - h - 76);
+    g.lineTo(cx + w / 2 + 22, groundY - h + 6);
+    g.closePath();
+    g.fillStyle = '#FFFDF9';
+    g.fill();
+    g.strokeStyle = 'rgba(150,175,200,0.6)';
+    g.lineWidth = 3;
+    g.stroke();
+    g.beginPath();
+    g.moveTo(cx - w / 2 - 24, groundY - h + 8);
+    g.quadraticCurveTo(cx, groundY - h + 2, cx + w / 2 + 24, groundY - h + 8);
+    g.strokeStyle = '#FFFFFF';
+    g.lineWidth = 8;
+    g.lineCap = 'round';
+    g.stroke();
+
+    // window
+    const wx = cx - 28, wy = groundY - h + 30, ws = 56;
+    g.fillStyle = '#FFD275';
+    g.fillRect(wx, wy, ws, ws);
+    g.strokeStyle = '#6B4636';
+    g.lineWidth = 5;
+    g.strokeRect(wx, wy, ws, ws);
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(wx + ws / 2, wy); g.lineTo(wx + ws / 2, wy + ws);
+    g.moveTo(wx, wy + ws / 2); g.lineTo(wx + ws, wy + ws / 2);
+    g.stroke();
+
+    // door
+    g.fillStyle = '#6A4230';
+    rr(g, cx + 38, groundY - 56, 32, 56, 4);
+    g.fill();
+    g.beginPath();
+    g.arc(cx + 46, groundY - 28, 2.5, 0, Math.PI * 2);
+    g.fillStyle = '#F1D08A';
+    g.fill();
+
+    // chimney and smoke
+    g.fillStyle = '#7A4C3A';
+    g.fillRect(cx + 40, groundY - h - 62, 20, 42);
+    g.fillStyle = '#FFFDF9';
+    rr(g, cx + 34, groundY - h - 70, 32, 12, 4);
+    g.fill();
+    for (let i = 0; i < 4; i++) {
+      g.beginPath();
+      g.arc(cx + 50 + Math.sin(i * 1.7) * 8, groundY - h - 88 - i * 22, 9 + i * 4, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(255,255,255,' + (0.42 - i * 0.08) + ')';
+      g.fill();
+    }
+  }
+
+  function drawSnowman(g, x, footY) {
+    g.beginPath();
+    g.ellipse(x, footY, 64, 12, 0, 0, Math.PI * 2);
+    g.fillStyle = 'rgba(150,175,200,0.3)';
+    g.fill();
+    g.fillStyle = '#FDFEFF';
+    g.strokeStyle = 'rgba(170,195,220,0.75)';
+    g.lineWidth = 3;
+    g.beginPath(); g.arc(x, footY - 44, 46, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.beginPath(); g.arc(x, footY - 104, 34, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.beginPath(); g.arc(x, footY - 148, 25, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = '#4B5563';
+    [footY - 56, footY - 40, footY - 24].forEach(function (by) {
+      g.beginPath(); g.arc(x, by, 3.2, 0, Math.PI * 2); g.fill();
+    });
+    // scarf
+    g.fillStyle = '#C9483B';
+    rr(g, x - 26, footY - 128, 52, 12, 6); g.fill();
+    g.save();
+    g.translate(x + 18, footY - 122);
+    g.rotate(0.18);
+    rr(g, 0, 0, 12, 34, 5);
+    g.fill();
+    g.restore();
+    // eyes
+    g.fillStyle = '#2E3440';
+    g.beginPath(); g.arc(x - 8, footY - 154, 3, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(x + 8, footY - 154, 3, 0, Math.PI * 2); g.fill();
+    // carrot nose
+    g.beginPath();
+    g.moveTo(x, footY - 148); g.lineTo(x + 24, footY - 144); g.lineTo(x, footY - 141);
+    g.closePath();
+    g.fillStyle = '#F08A2C';
+    g.fill();
+    // arms
+    g.strokeStyle = '#6B4A36';
+    g.lineWidth = 4;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(x - 40, footY - 104); g.lineTo(x - 82, footY - 126);
+    g.moveTo(x - 66, footY - 116); g.lineTo(x - 74, footY - 134);
+    g.moveTo(x + 40, footY - 104); g.lineTo(x + 82, footY - 128);
+    g.moveTo(x + 66, footY - 117); g.lineTo(x + 76, footY - 136);
+    g.stroke();
+  }
+
+  /* =========================================================
+     계절 일러스트 (기본 그림)
+     ========================================================= */
+  function sceneSpring(g, rnd) {
+    const sky = g.createLinearGradient(0, 0, 0, 800);
+    sky.addColorStop(0, '#FFE6EE'); sky.addColorStop(0.45, '#FFF3E7'); sky.addColorStop(0.8, '#FDE6D8'); sky.addColorStop(1, '#F8D9CC');
+    g.fillStyle = sky; g.fillRect(0, 0, 1080, 800);
+
+    const glow = g.createRadialGradient(860, 150, 20, 860, 150, 420);
+    glow.addColorStop(0, 'rgba(255,244,208,0.96)'); glow.addColorStop(0.4, 'rgba(255,233,196,0.5)'); glow.addColorStop(1, 'rgba(255,233,196,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, 1080, 720);
+    g.beginPath(); g.arc(860, 150, 62, 0, Math.PI * 2); g.fillStyle = 'rgba(255,250,232,0.95)'; g.fill();
+
+    drawCloud(g, 230, 160, 1.05, 'rgba(255,255,255,0.6)');
+    drawCloud(g, 610, 100, 0.72, 'rgba(255,255,255,0.5)');
+
+    fillHill(g, 452, 20, 0.6, '#DCE8CE', 0.0042, 800);
+    fillHill(g, 494, 22, 2.2, '#C8DEB8', 0.0050, 800);
+    fillHill(g, 536, 20, 4.4, '#B3D3A3', 0.0058, 800);
+    fillHill(g, 574, 16, 1.4, '#9EC690', 0.0068, 800);
+
+    for (let i = 0; i < 44; i++) {
+      const x = rnd() * 1080, y = 534 + rnd() * 96;
+      g.beginPath(); g.arc(x, y, 2 + rnd() * 2.5, 0, Math.PI * 2);
+      g.fillStyle = i % 3 === 0 ? 'rgba(255,255,255,0.85)' : i % 3 === 1 ? 'rgba(255,226,170,0.9)' : 'rgba(250,190,205,0.9)';
+      g.fill();
+    }
+
+    const br = '#6C4A3D';
+    drawBranch(g, [[-40, 150], [100, 150], [230, 208], [350, 176], [470, 122], [566, 152], [650, 96]], 22, br);
+    drawBranch(g, [[230, 208], [300, 272], [402, 298], [474, 342]], 12, br);
+    drawBranch(g, [[350, 176], [392, 112], [470, 70]], 10, br);
+    drawBranch(g, [[100, 150], [150, 88], [232, 58]], 9, br);
+    drawBranch(g, [[566, 152], [600, 206], [668, 224]], 7, br);
+
+    [[300, 230, 0.5], [420, 160, 1.1], [510, 110, -0.4], [610, 180, 0.8], [380, 270, 1.8]].forEach(function (p) {
+      g.save();
+      g.translate(p[0], p[1]);
+      g.rotate(p[2]);
+      g.beginPath();
+      g.ellipse(0, 0, 18, 8, 0, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(150,190,120,0.85)';
+      g.fill();
+      g.restore();
+    });
+
+    const bl = [[140, 118, 38], [212, 186, 46], [300, 158, 40], [366, 148, 52], [440, 112, 44], [520, 146, 38], [618, 94, 34], [332, 274, 40], [424, 302, 46], [470, 340, 34], [404, 86, 32], [204, 64, 34], [664, 228, 30], [566, 196, 30]];
+    bl.forEach(function (b) {
+      drawBlossom(g, b[0] + (rnd() - 0.5) * 10, b[1] + (rnd() - 0.5) * 10, b[2] * (0.9 + rnd() * 0.2), rnd() * Math.PI, rnd);
+    });
+
+    const pcols = ['#F9C0D1', '#FBD2DF', '#F4A9BD', '#FFE3EC'];
+    for (let i = 0; i < 26; i++) {
+      drawPetal(g, rnd() * 1080, 50 + rnd() * 490, 14 + rnd() * 16, 6 + rnd() * 7, rnd() * Math.PI * 2, pcols[i % 4], 0.55 + rnd() * 0.4);
+    }
+    drawPetal(g, 1000, 500, 40, 18, -0.5, '#FFDCE7', 0.5);
+    drawPetal(g, 58, 505, 32, 14, 0.7, '#FFDCE7', 0.42);
+    for (let i = 0; i < 9; i++) {
+      g.beginPath(); g.arc(rnd() * 1080, rnd() * 430, 14 + rnd() * 30, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(255,255,255,0.10)'; g.fill();
+    }
+  }
+
+  function sceneSummer(g, rnd) {
+    const sky = g.createLinearGradient(0, 0, 0, 340);
+    sky.addColorStop(0, '#7ACAF0'); sky.addColorStop(0.55, '#B7E6FA'); sky.addColorStop(1, '#F0FBFF');
+    g.fillStyle = sky; g.fillRect(0, 0, 1080, 350);
+
+    const glow = g.createRadialGradient(850, 112, 10, 850, 112, 320);
+    glow.addColorStop(0, 'rgba(255,250,205,0.95)'); glow.addColorStop(0.4, 'rgba(255,244,190,0.45)'); glow.addColorStop(1, 'rgba(255,244,190,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, 1080, 560);
+    g.beginPath(); g.arc(850, 112, 52, 0, Math.PI * 2); g.fillStyle = '#FFF7CF'; g.fill();
+
+    drawCloud(g, 180, 118, 1.0, 'rgba(255,255,255,0.92)');
+    drawCloud(g, 520, 68, 0.68, 'rgba(255,255,255,0.85)');
+    drawCloud(g, 930, 210, 0.58, 'rgba(255,255,255,0.8)');
+
+    const sea = g.createLinearGradient(0, 340, 0, 800);
+    sea.addColorStop(0, '#7CCDE8'); sea.addColorStop(0.25, '#48AED8'); sea.addColorStop(0.7, '#2A8BBA'); sea.addColorStop(1, '#1C6F9E');
+    g.fillStyle = sea; g.fillRect(0, 340, 1080, 460);
+    g.fillStyle = 'rgba(255,255,255,0.5)'; g.fillRect(0, 338, 1080, 3);
+
+    for (let i = 0; i < 14; i++) {
+      const w = 40 + rnd() * 80, x = 850 - w / 2 + (rnd() - 0.5) * 80, y = 358 + i * 12 + rnd() * 6;
+      g.fillStyle = 'rgba(255,246,200,' + (0.42 - i * 0.02) + ')';
+      rr(g, x, y, w, 4, 2);
+      g.fill();
+    }
+    for (let i = 0; i < 34; i++) {
+      const x = rnd() * 1080, y = 366 + rnd() * 250, w = 30 + rnd() * 70;
+      g.beginPath();
+      g.moveTo(x - w, y);
+      g.quadraticCurveTo(x, y - 12 - rnd() * 8, x + w, y);
+      g.strokeStyle = 'rgba(255,255,255,' + (0.18 + rnd() * 0.22) + ')';
+      g.lineWidth = 3;
+      g.lineCap = 'round';
+      g.stroke();
+    }
+    drawSailboat(g, 275, 432, 0.82);
+
+    fillHill(g, 498, 18, 0.8, '#7CC680', 0.0046, 800);
+    fillHill(g, 544, 16, 3.3, '#5DAA6B', 0.0058, 800);
+
+    for (let i = 0; i < 40; i++) {
+      const x = rnd() * 1080, y = 516 + rnd() * 86;
+      g.beginPath(); g.arc(x, y, 2.5 + rnd() * 3, 0, Math.PI * 2);
+      g.fillStyle = i % 4 === 0 ? 'rgba(255,246,180,0.95)' : i % 4 === 1 ? 'rgba(255,255,255,0.9)' : i % 4 === 2 ? 'rgba(255,190,205,0.9)' : 'rgba(255,226,140,0.9)';
+      g.fill();
+    }
+    [[1076, 806, 140, 0.5, '#3E8E5E'], [986, 800, 116, 0.12, '#479A68'], [1084, 706, 96, -0.32, '#356F52']].forEach(function (L) {
+      g.save();
+      g.translate(L[0], L[1]);
+      g.rotate(L[3]);
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.bezierCurveTo(-L[2] * 0.5, -L[2] * 0.6, -L[2] * 0.28, -L[2] * 1.1, 0, -L[2] * 1.2);
+      g.bezierCurveTo(L[2] * 0.28, -L[2] * 1.1, L[2] * 0.5, -L[2] * 0.6, 0, 0);
+      g.fillStyle = L[4];
+      g.fill();
+      g.restore();
+    });
+    for (let i = 0; i < 16; i++) {
+      g.beginPath(); g.arc(rnd() * 1080, rnd() * 470, 10 + rnd() * 26, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(255,255,255,' + (0.06 + rnd() * 0.10) + ')'; g.fill();
+    }
+    g.strokeStyle = 'rgba(60,90,110,0.55)';
+    g.lineWidth = 3;
+    g.lineCap = 'round';
+    [[420, 186, 1], [480, 160, 0.8], [560, 204, 0.7]].forEach(function (b) {
+      g.beginPath();
+      g.moveTo(b[0] - 14 * b[2], b[1]);
+      g.quadraticCurveTo(b[0] - 5 * b[2], b[1] - 10 * b[2], b[0], b[1]);
+      g.quadraticCurveTo(b[0] + 5 * b[2], b[1] - 10 * b[2], b[0] + 14 * b[2], b[1]);
+      g.stroke();
+    });
+  }
+
+  function sceneAutumn(g, rnd) {
+    const sky = g.createLinearGradient(0, 0, 0, 620);
+    sky.addColorStop(0, '#F8C283'); sky.addColorStop(0.35, '#F9AB70'); sky.addColorStop(0.65, '#F38E5F'); sky.addColorStop(1, '#EC7E58');
+    g.fillStyle = sky; g.fillRect(0, 0, 1080, 800);
+
+    const glow = g.createRadialGradient(790, 224, 30, 790, 224, 400);
+    glow.addColorStop(0, 'rgba(255,236,186,0.98)'); glow.addColorStop(0.25, 'rgba(255,214,150,0.65)'); glow.addColorStop(1, 'rgba(255,200,130,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, 1080, 640);
+    g.beginPath(); g.arc(790, 224, 94, 0, Math.PI * 2); g.fillStyle = '#FFE8B4'; g.fill();
+
+    [[180, 100, 240, 0.35], [520, 74, 180, 0.3], [330, 190, 150, 0.25], [610, 150, 200, 0.28]].forEach(function (c) {
+      g.beginPath();
+      g.ellipse(c[0], c[1], c[2], 12, 0, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(255,224,190,' + c[3] + ')';
+      g.fill();
+    });
+
+    g.strokeStyle = 'rgba(96,48,34,0.75)';
+    g.lineWidth = 3.5;
+    g.lineCap = 'round';
+    [[230, 110, 1], [290, 84, 0.75], [350, 126, 0.62], [170, 152, 0.55], [900, 92, 0.7]].forEach(function (b) {
+      g.beginPath();
+      g.moveTo(b[0] - 16 * b[2], b[1]);
+      g.quadraticCurveTo(b[0] - 6 * b[2], b[1] - 11 * b[2], b[0], b[1]);
+      g.quadraticCurveTo(b[0] + 6 * b[2], b[1] - 11 * b[2], b[0] + 16 * b[2], b[1]);
+      g.stroke();
+    });
+
+    fillHill(g, 366, 40, 0.4, '#D0744F', 0.0034, 800);
+    fillHill(g, 424, 40, 2.2, '#B4533A', 0.0043, 800);
+    fillHill(g, 478, 32, 4.2, '#953F2E', 0.0052, 800);
+    fillHill(g, 526, 24, 1.4, '#793327', 0.0062, 800);
+
+    const mist = g.createLinearGradient(0, 330, 0, 440);
+    mist.addColorStop(0, 'rgba(255,228,190,0)'); mist.addColorStop(0.5, 'rgba(255,228,190,0.30)'); mist.addColorStop(1, 'rgba(255,228,190,0)');
+    g.fillStyle = mist; g.fillRect(0, 330, 1080, 110);
+
+    const br = '#5E3226';
+    drawBranch(g, [[1120, 110], [990, 138], [884, 190], [780, 168], [694, 214]], 18, br);
+    drawBranch(g, [[884, 190], [838, 266], [756, 296]], 9, br);
+    drawBranch(g, [[990, 138], [1000, 66], [934, 26]], 8, br);
+    drawBranch(g, [[780, 168], [720, 128], [650, 120]], 6, br);
+
+    const mcols = ['#D94A2C', '#E2702F', '#F1A63D', '#B6392A', '#F4BE58'];
+    [[962, 112, 34, 0.4, 0], [900, 166, 38, -0.3, 1], [830, 182, 32, 0.9, 2], [764, 208, 30, 0.2, 3], [1002, 64, 28, -0.6, 4], [848, 252, 32, 0.6, 0], [778, 290, 28, -0.2, 2], [720, 128, 24, 0.5, 3], [650, 120, 22, -0.4, 1]].forEach(function (L) {
+      drawMaple(g, L[0], L[1], L[2], L[3] + rnd() * 0.3, mcols[L[4] % 5], 0.96);
+    });
+    for (let i = 0; i < 20; i++) {
+      drawMaple(g, rnd() * 1080, 40 + rnd() * 480, 14 + rnd() * 20, rnd() * Math.PI * 2, mcols[i % 5], 0.72 + rnd() * 0.22);
+    }
+    drawMaple(g, 1036, 504, 34, 0.5, '#C9402A', 0.86);
+    drawMaple(g, 42, 510, 30, -0.4, '#E2702F', 0.82);
+    for (let i = 0; i < 8; i++) {
+      g.beginPath(); g.arc(rnd() * 1080, 110 + rnd() * 360, 14 + rnd() * 30, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(255,235,190,0.08)'; g.fill();
+    }
+  }
+
+  function sceneWinter(g, rnd) {
+    const sky = g.createLinearGradient(0, 0, 0, 600);
+    sky.addColorStop(0, '#A6C4E0'); sky.addColorStop(0.4, '#CFE0EF'); sky.addColorStop(0.72, '#F0E5DB'); sky.addColorStop(1, '#F7ECDF');
+    g.fillStyle = sky; g.fillRect(0, 0, 1080, 800);
+
+    const glow = g.createRadialGradient(820, 128, 10, 820, 128, 320);
+    glow.addColorStop(0, 'rgba(255,250,236,0.9)'); glow.addColorStop(0.4, 'rgba(255,246,230,0.4)'); glow.addColorStop(1, 'rgba(255,246,230,0)');
+    g.fillStyle = glow; g.fillRect(0, 0, 1080, 560);
+    g.beginPath(); g.arc(820, 128, 46, 0, Math.PI * 2); g.fillStyle = '#FFF9EA'; g.fill();
+
+    fillHill(g, 372, 22, 0.8, '#E4EEF7', 0.0038, 800);
+    fillHill(g, 420, 24, 2.8, '#D6E4F1', 0.0048, 800);
+
+    drawPine(g, 120, 452, 142, '#3F6255');
+    drawPine(g, 210, 464, 108, '#46695B');
+    drawPine(g, 58, 472, 98, '#3A5A4E');
+    drawPine(g, 930, 464, 142, '#3F6255');
+    drawPine(g, 1010, 474, 112, '#46695B');
+    drawPine(g, 850, 480, 90, '#3A5A4E');
+
+    drawHouse(g, 330, 500);
+
+    fillHill(g, 504, 16, 0.4, '#FFFFFF', 0.0048, 800);
+    fillHill(g, 546, 14, 2.5, '#F2F7FC', 0.0060, 800);
+    drawSnowman(g, 720, 516);
+    fillHill(g, 598, 10, 1.2, '#FBFDFF', 0.0070, 800);
+
+    for (let i = 0; i < 62; i++) {
+      const r = 1.5 + rnd() * 4.5;
+      g.beginPath(); g.arc(rnd() * 1080, rnd() * 560, r, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(255,255,255,' + (0.5 + rnd() * 0.45) + ')';
+      g.fill();
+    }
+    for (let i = 0; i < 5; i++) drawSnowflake(g, 90 + rnd() * 900, 44 + rnd() * 400, 10 + rnd() * 8, 'rgba(255,255,255,0.6)');
+    for (let i = 0; i < 8; i++) {
+      g.beginPath(); g.arc(rnd() * 1080, rnd() * 420, 12 + rnd() * 26, 0, Math.PI * 2);
+      g.fillStyle = 'rgba(255,255,255,0.10)'; g.fill();
+    }
+  }
+
+  function drawSeasonScene(g, key, rnd) {
+    if (key === 'spring') sceneSpring(g, rnd);
+    else if (key === 'summer') sceneSummer(g, rnd);
+    else if (key === 'autumn') sceneAutumn(g, rnd);
+    else sceneWinter(g, rnd);
+  }
+
+  function drawVignette(g, x, y, w, h, color) {
+    const vg = g.createRadialGradient(x + w / 2, y + h * 0.46, Math.min(w, h) * 0.30, x + w / 2, y + h * 0.5, Math.max(w, h) * 0.72);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, color);
+    g.fillStyle = vg;
+    g.fillRect(x, y, w, h);
+  }
+
+  /* =========================================================
+     카드 레이아웃
+     ========================================================= */
+  function wrapLines(g, text, maxWidth) {
+    const out = [];
+    const paras = String(text == null ? '' : text).split(/\n+/);
+    for (let pi = 0; pi < paras.length; pi++) {
+      const words = paras[pi].trim().split(/\s+/).filter(Boolean);
+      if (!words.length) continue;
+      let line = '';
+      for (let wi = 0; wi < words.length; wi++) {
+        const w = words[wi];
+        const test = line ? line + ' ' + w : w;
+        if (g.measureText(test).width <= maxWidth) { line = test; continue; }
+        if (line) { out.push(line); line = ''; }
+        if (g.measureText(w).width <= maxWidth) { line = w; continue; }
+        let cur = '';
+        for (const ch of w) {
+          if (cur && g.measureText(cur + ch).width > maxWidth) { out.push(cur); cur = ch; }
+          else cur += ch;
+        }
+        line = cur;
+      }
+      if (line) out.push(line);
+    }
+    return out.length ? out : [''];
+  }
+
+  function fitText(g, text, maxW) {
+    if (g.measureText(text).width <= maxW) return text;
+    let t = text;
+    while (t.length > 1 && g.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+    return t + '…';
+  }
+
+  function paperEdgeY(x) {
+    return PHOTO_H + Math.sin(x / 58) * 4.2 + Math.sin(x / 19) * 1.2;
+  }
+
+  function drawPaper(g) {
+    g.save();
+    g.beginPath();
+    g.moveTo(0, H);
+    g.lineTo(0, paperEdgeY(0));
+    for (let x = 6; x <= W; x += 6) g.lineTo(x, paperEdgeY(x));
+    g.lineTo(W, H);
+    g.closePath();
+    const pg = g.createLinearGradient(0, PHOTO_H, 0, H);
+    pg.addColorStop(0, '#FCF7EB');
+    pg.addColorStop(1, '#F5EDDC');
+    g.fillStyle = pg;
+    g.fill();
+    g.beginPath();
+    for (let x = 0; x <= W; x += 6) {
+      const y = paperEdgeY(x);
+      if (x === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.strokeStyle = 'rgba(130,100,60,0.20)';
+    g.lineWidth = 2;
+    g.stroke();
+    // 종이 안쪽 얇은 테두리
+    g.strokeStyle = 'rgba(120,95,60,0.16)';
+    g.lineWidth = 2;
+    rr(g, 28, 830, W - 56, H - 830 - 26, 12);
+    g.stroke();
+    g.restore();
+  }
+
+  function drawTopLabel(g) {
+    const text = '2027 가족 달력';
+    g.save();
+    g.font = '700 24px ' + F_SERIF;
+    const tw = g.measureText(text).width;
+    const w = tw + 44, h = 48, x = 44, y = 42;
+    rr(g, x, y, w, h, 24);
+    g.fillStyle = 'rgba(255,250,240,0.86)';
+    g.fill();
+    g.fillStyle = '#4C3E2E';
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+    g.fillText(text, x + 22, y + h / 2 + 1);
+    g.restore();
+  }
+
+  function drawQuoteBlock(g, text, source, onPhoto, lum) {
+    const x = 64, maxW = 952;
+    const attrBaseline = 768;
+    const attrSource = source;
+    const bottomBase = 722;
+    // 사진이 밝으면 어두운 글씨 + 밝은 후광, 사진이 어두우면 흰 글씨 + 어두운 후광 (사진을 덮는 띠 없이 읽히게)
+    const darkInk = !!onPhoto && lum != null && lum > 0.62;
+    const ink = darkInk ? '#2B2016' : '#FFF7EA';
+    const sizes = [48, 45, 42, 39, 36, 33, 30, 27];
+    let chosen = null;
+    for (let i = 0; i < sizes.length; i++) {
+      const s = sizes[i];
+      const lh = Math.round(s * 1.32);
+      g.font = '700 ' + s + 'px ' + F_SERIF;
+      const lines = wrapLines(g, text, maxW);
+      const top = bottomBase - (lines.length - 1) * lh - s * 0.95;
+      if (lines.length <= 3 && top >= 500) { chosen = { s: s, lh: lh, lines: lines }; break; }
+      if (i === sizes.length - 1) chosen = { s: s, lh: lh, lines: lines.slice(0, 4) };
+    }
+    const n = chosen.lines.length;
+    g.save();
+    g.textAlign = 'left';
+    g.textBaseline = 'alphabetic';
+    g.font = '700 ' + chosen.s + 'px ' + F_SERIF;
+    g.fillStyle = ink;
+    g.textAlign = 'left';
+    g.lineJoin = 'round';
+    if (onPhoto) {
+      g.strokeStyle = darkInk ? 'rgba(255,253,248,0.46)' : 'rgba(18,10,4,0.32)';
+      g.lineWidth = darkInk ? 6 : 7;
+      for (let i = 0; i < n; i++) {
+        const by = bottomBase - (n - 1 - i) * chosen.lh;
+        g.strokeText(chosen.lines[i], x, by);
+      }
+    }
+    if (darkInk) {
+      g.shadowColor = 'transparent';
+      g.shadowBlur = 0;
+    } else {
+      g.shadowColor = onPhoto ? 'rgba(0,0,0,0.55)' : 'rgba(0,0,0,0.38)';
+      g.shadowBlur = onPhoto ? 22 : 14;
+    }
+    g.shadowOffsetY = 2;
+    for (let i = 0; i < n; i++) {
+      const by = bottomBase - (n - 1 - i) * chosen.lh;
+      g.fillText(chosen.lines[i], x, by);
+    }
+    g.shadowColor = 'transparent';
+    g.shadowBlur = 0;
+    g.shadowOffsetY = 0;
+
+    g.strokeStyle = darkInk ? 'rgba(90,66,40,0.62)' : 'rgba(255,236,214,0.78)';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(x, attrBaseline - 8);
+    g.lineTo(x + 28, attrBaseline - 8);
+    g.stroke();
+    g.font = '600 24px ' + F_SANS;
+    g.fillStyle = darkInk ? 'rgba(60,44,28,0.92)' : 'rgba(255,238,218,0.94)';
+    if (onPhoto && !darkInk) {
+      g.shadowColor = 'rgba(0,0,0,0.5)';
+      g.shadowBlur = 12;
+      g.shadowOffsetY = 1;
+    }
+    g.fillText(attrSource, x + 40, attrBaseline);
+    g.restore();
+  }
+
+  // 달력 머리: 왼쪽에 큰 '월', 오른쪽에는 연도 숫자만. (계절 톤 글씨는 공유 이미지에 넣지 않는다)
+  function drawHeader(g, m) {
+    g.save();
+    g.textBaseline = 'alphabetic';
+    g.textAlign = 'left';
+    g.fillStyle = '#2E2A22';
+    g.font = '800 106px ' + F_SERIF;
+    const monthText = m + '월';
+    const monthMet = g.measureText(monthText);
+    g.fillText(monthText, 64, 930);
+
+    // 연도 숫자는 '월' 글자의 높이에 맞춰 세로 가운데에 놓는다
+    g.textAlign = 'right';
+    g.font = '700 40px ' + F_SERIF;
+    g.fillStyle = '#6E604C';
+    const yearText = String(YEAR);
+    const yearMet = g.measureText(yearText);
+    const mAsc = (monthMet.actualBoundingBoxAscent != null) ? monthMet.actualBoundingBoxAscent : 76;
+    const mDesc = (monthMet.actualBoundingBoxDescent != null) ? monthMet.actualBoundingBoxDescent : 0;
+    const yAsc = (yearMet.actualBoundingBoxAscent != null) ? yearMet.actualBoundingBoxAscent : 29;
+    const yDesc = (yearMet.actualBoundingBoxDescent != null) ? yearMet.actualBoundingBoxDescent : 0;
+    const baseline = (930 - mAsc + 930 + mDesc) / 2 + (yAsc - yDesc) / 2;
+    g.fillText(yearText, 1016, baseline);
+
+    g.strokeStyle = 'rgba(120,95,60,0.22)';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(64, 956);
+    g.lineTo(1016, 956);
+    g.stroke();
+    g.restore();
+  }
+
+  function drawWeekdayRow(g, cx) {
+    g.save();
+    g.textAlign = 'center';
+    g.textBaseline = 'alphabetic';
+    g.font = '700 26px ' + F_SANS;
+    for (let i = 0; i < 7; i++) {
+      g.fillStyle = i === 0 ? '#B84B38' : i === 6 ? '#3F6594' : '#6F6452';
+      g.fillText(WEEK[i], cx(i), 998);
+    }
+    g.restore();
+  }
+
+  const SPAN_PALETTE = [
+    { fill: 'rgba(150, 205, 183, 0.66)', edge: 'rgba(92, 156, 130, 0.50)' },
+    { fill: 'rgba(156, 198, 231, 0.62)', edge: 'rgba(92, 144, 188, 0.46)' },
+    { fill: 'rgba(244, 190, 138, 0.66)', edge: 'rgba(204, 134, 74, 0.46)' },
+    { fill: 'rgba(232, 176, 184, 0.60)', edge: 'rgba(190, 106, 116, 0.44)' }
+  ];
+  const RING_ANNIV = { stroke: '#CE4657', fill: 'rgba(210, 74, 92, 0.13)' };
+
+  // 연속 일정 긴 띠: 주가 바뀌면 앞 줄 오른쪽 끝에서 둥글게 마감하고 다음 줄 왼쪽 끝에서 이어서 칠한다
+  function drawSpanBars(g, m, marks, cw, rows, rowH, gridTop) {
+    const info = marks.info;
+    const barH = rows >= 6 ? 28 : 34;
+    const barTopOff = rows >= 6 ? 1.5 : 2;
+    const pad = 12;
+    marks.spans.forEach(function (sp) {
+      const pal = SPAN_PALETTE[spanColorIdx(sp)];
+      let d = sp.startDay;
+      while (d <= sp.endDay) {
+        const idx = info.startDow + d - 1;
+        const r = Math.floor(idx / 7);
+        const c1 = idx % 7;
+        const segEnd = Math.min(sp.endDay, d + (6 - c1));
+        const c2 = c1 + (segEnd - d);
+        const cellTop = gridTop + r * rowH;
+        const x1 = 64 + cw * c1 + (d === sp.startDay && !sp.continuesBefore ? pad : 0);
+        const x2 = 64 + cw * (c2 + 1) - (segEnd === sp.endDay && !sp.continuesAfter ? pad : 0);
+        rr(g, x1, cellTop + barTopOff, Math.max(4, x2 - x1), barH, barH / 2);
+        g.fillStyle = pal.fill;
+        g.fill();
+        g.strokeStyle = pal.edge;
+        g.lineWidth = 1.5;
+        g.stroke();
+        d = segEnd + 1;
+      }
+    });
+  }
+
+  // 하루짜리 기념일 동그라미: 은은한 원형 채움 + 손으로 그은 듯 살짝 기운 두 번의 원 테두리
+  function drawAnnivRing(g, cx, cy, rx, ry, colors, phase) {
+    g.save();
+    g.beginPath();
+    g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    g.fillStyle = colors.fill;
+    g.fill();
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
+    for (let pass = 0; pass < 2; pass++) {
+      const wob = pass === 0 ? 1 : 0.94;
+      const start = 0.5 + phase * 0.11;
+      const end = start + Math.PI * 2 + (pass === 0 ? 0.16 : 0.08);
+      g.lineWidth = pass === 0 ? 4 : 1.8;
+      g.globalAlpha = pass === 0 ? 1 : 0.42;
+      g.strokeStyle = colors.stroke;
+      g.beginPath();
+      const steps = 56;
+      for (let i = 0; i <= steps; i++) {
+        const a = start + (end - start) * i / steps;
+        const jitter = 1 + 0.018 * Math.sin(a * 3 + phase) + 0.012 * Math.sin(a * 2.3 + phase * 2);
+        const px = cx + Math.cos(a) * rx * wob * jitter;
+        const py = cy + Math.sin(a) * ry * wob * jitter;
+        if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+      }
+      g.stroke();
+    }
+    g.restore();
+  }
+
+  function drawCalendarGrid(g, m, cx, cw, marks) {
+    const info = monthInfo(m);
+    const rows = info.rows;
+    const gridTop = 1018, gridBottom = 1318;
+    const rowH = (gridBottom - gridTop) / rows;
+    const numSize = rows >= 6 ? 33 : 36;
+    const holSize = rows >= 6 ? 13.5 : 15.5;
+    const ringRx = rows >= 6 ? 26 : 30;
+    const ringRy = rows >= 6 ? 18.5 : 20.5;
+
+    g.save();
+
+    // 연속 일정 띠를 먼저 깔아 날짜 숫자와 공휴일 글씨가 그 위에 놓이게 한다
+    drawSpanBars(g, m, marks, cw, rows, rowH, gridTop);
+
+    g.textAlign = 'center';
+    g.textBaseline = 'alphabetic';
+    let d = 1;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < 7; c++) {
+        const idx = r * 7 + c;
+        if (idx < info.startDow) continue;
+        if (d > info.days) break;
+        const day = d++;
+        const hol = HOLIDAYS[dkey(m, day)];
+        const circle = marks.circles[day] || null;
+        const hasAnniv = !!(circle && circle.anniv);
+        const x = cx(c);
+        const cellTop = gridTop + r * rowH;
+        const yNum = cellTop + rowH * 0.52;
+        const isRed = !!hol || c === 0;
+
+        if (hasAnniv) {
+          drawAnnivRing(g, x, yNum - numSize * 0.36, ringRx, ringRy,
+            RING_ANNIV, (day * 1.37) % 6.28);
+        }
+
+        g.font = '700 ' + numSize + 'px ' + F_SANS;
+        g.fillStyle = isRed ? '#B5452F' : (c === 6 ? '#3F6594' : '#2F2A22');
+        g.fillText(String(day), x, yNum);
+
+        if (hol) {
+          let fs = holSize;
+          g.font = '600 ' + fs + 'px ' + F_SANS;
+          if (g.measureText(hol).width > cw - 6) {
+            fs = holSize - 1.5;
+            g.font = '600 ' + fs + 'px ' + F_SANS;
+          }
+          g.fillStyle = '#B5452F';
+          g.fillText(hol, x, yNum + fs + 5);
+        }
+        if (hasAnniv) {
+          drawHeart(g, x + cw * 0.31, cellTop + 12, 9, '#D24A5C');
+        }
+      }
+    }
+    g.restore();
+  }
+
+  function footerSpanLabel(m, sp) {
+    const sm = Number(sp.dateStart.slice(5, 7)), sd = Number(sp.dateStart.slice(8, 10));
+    const em = Number(sp.dateEnd.slice(5, 7)), ed = Number(sp.dateEnd.slice(8, 10));
+    const dowS = new Date(YEAR, sm - 1, sd).getDay();
+    const dowE = new Date(YEAR, em - 1, ed).getDay();
+    if (sm === em) return sm + '월 ' + sd + '일(' + WEEK[dowS] + ')~' + ed + '일(' + WEEK[dowE] + ')';
+    return sm + '월 ' + sd + '일(' + WEEK[dowS] + ')~' + em + '월 ' + ed + '일(' + WEEK[dowE] + ')';
+  }
+
+  function drawFooter(g, m, marks) {
+    const items = [];
+    // 연속 일정은 날짜마다 반복하지 않고 범위 한 줄로 적는다
+    marks.spans.forEach(function (sp) {
+      items.push({ day: sp.startDay, kind: sp.kind, text: sp.title, span: true, range: footerSpanLabel(m, sp) });
+    });
+    Object.keys(marks.circles).map(Number).sort(function (a, b) { return a - b; }).forEach(function (day) {
+      const c = marks.circles[day] || {};
+      if (c.anniv) items.push({ day: day, kind: 'anniv', text: String(c.anniv), span: false });
+    });
+    // 날짜 순서, 같은 날이면 연속 일정 → 가족 기념일(하트) 순
+    items.sort(function (a, b) {
+      if (a.day !== b.day) return a.day - b.day;
+      if (!!a.span !== !!b.span) return a.span ? -1 : 1;
+      if (a.kind === b.kind) return 0;
+      return a.kind === 'anniv' ? -1 : 1;
+    });
+
+    g.save();
+    g.strokeStyle = 'rgba(120,95,60,0.20)';
+    g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(64, 1332);
+    g.lineTo(1016, 1332);
+    g.stroke();
+
+    if (!items.length) {
+      g.textAlign = 'center';
+      g.textBaseline = 'alphabetic';
+      g.font = '500 26px ' + F_SERIF;
+      g.fillStyle = '#8B7B64';
+      g.fillText('가족과 함께하는 모든 날이 소중한 기념일입니다', 540, 1380);
+      g.restore();
+      return;
+    }
+
+    const left = 64, right = 1016;
+    const lineH = 33, firstBase = 1369, maxBase = 1402;
+    g.font = '600 25px ' + F_SANS;
+    g.textAlign = 'left';
+    g.textBaseline = 'alphabetic';
+    const heartW = 20, gap1 = 8, gap2 = 26;
+    const maxItemTextW = right - left - heartW - gap1;
+    let x = left, base = firstBase, used = 0, lastX = left, lastBase = firstBase;
+
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const dow = new Date(YEAR, m - 1, it.day).getDay();
+      const full = it.span
+        ? (it.range + ' ' + it.text)
+        : (m + '월 ' + it.day + '일(' + WEEK[dow] + ') ' + it.text);
+      const txt = fitText(g, full, maxItemTextW);
+      const tw = g.measureText(txt).width;
+      const itemW = heartW + gap1 + tw;
+      if (x > left && x + itemW > right) { x = left; base += lineH; }
+      if (base > maxBase) break;
+      drawHeart(g, x + 10, base - 9, 9.5, '#D24A5C');
+      g.fillStyle = '#5C4C3A';
+      g.fillText(txt, x + heartW + gap1, base);
+      lastX = x + itemW;
+      lastBase = base;
+      x += itemW + gap2;
+      used++;
+    }
+    if (used < items.length) {
+      const rest = '외 ' + (items.length - used) + '개';
+      const rw = g.measureText(rest).width;
+      g.fillStyle = '#8B7B64';
+      if (lastX + 8 + rw <= right) {
+        g.fillText(rest, lastX + 6, lastBase);
+      } else if (lastBase + lineH <= maxBase) {
+        g.fillText(rest, left, lastBase + lineH);
+      }
+    }
+    g.restore();
+  }
+
+  function drawGrain(g, seed, fromY) {
+    const r = mulberry32(seed);
+    const top = (fromY == null || fromY < 0) ? 0 : fromY;
+    const span = H - top;
+    if (span <= 0) return;
+    g.save();
+    for (let i = 0; i < 1500; i++) {
+      const x = r() * W, y = top + r() * span;
+      g.fillStyle = i % 2 ? 'rgba(90,70,40,0.032)' : 'rgba(255,255,255,0.045)';
+      g.fillRect(x, y, 1 + r() * 2, 1 + r() * 2);
+    }
+    g.restore();
+  }
+
+  function drawCard(g) {
+    const m = state.month;
+    const seasonKey = state.season[m];
+    const quote = activeQuote(m);
+    const info = monthInfo(m);
+    const rnd = mulberry32(m * 1337 + seasonKey.length * 101 + (state.photoData[m] ? 7 : 0));
+    const scr = SCRIM_RGB[seasonKey] || [24, 16, 8];
+    const cw = (W - 128) / 7;
+    const cx = function (i) { return 64 + cw * (i + 0.5); };
+
+    g.save();
+    g.clearRect(0, 0, W, H);
+    g.textBaseline = 'alphabetic';
+
+    // ---- 사진 또는 계절 일러스트 ----
+    g.save();
+    g.beginPath();
+    g.rect(0, 0, W, PHOTO_H + 18);
+    g.clip();
+    const photoCanvas = getPhotoCanvas(m, seasonKey);
+    const hasPhoto = !!photoCanvas;
+    if (photoCanvas) {
+      // 사진이 있으면 오직 사진만: 계절 일러스트·장식 오버레이·비네트·그라데이션 잔상 없이 깨끗하게
+      g.drawImage(photoCanvas, 0, 0, W, PHOTO_H);
+    } else {
+      drawSeasonScene(g, seasonKey, rnd);
+      drawVignette(g, 0, 0, W, PHOTO_H, 'rgba(18,12,6,0.34)');
+      const scrim = g.createLinearGradient(0, 360, 0, PHOTO_H);
+      scrim.addColorStop(0, 'rgba(' + scr[0] + ',' + scr[1] + ',' + scr[2] + ',0)');
+      scrim.addColorStop(0.5, 'rgba(' + scr[0] + ',' + scr[1] + ',' + scr[2] + ',0.40)');
+      scrim.addColorStop(0.8, 'rgba(' + scr[0] + ',' + scr[1] + ',' + scr[2] + ',0.72)');
+      scrim.addColorStop(1, 'rgba(' + scr[0] + ',' + scr[1] + ',' + scr[2] + ',0.86)');
+      g.fillStyle = scrim;
+      g.fillRect(0, 360, W, PHOTO_H - 360);
+    }
+    g.restore();
+
+    drawTopLabel(g);
+    drawQuoteBlock(g, quote.text, quote.source, hasPhoto, photoCanvas ? photoCanvas.lum : null);
+
+    // ---- 종이 영역 ----
+    drawPaper(g);
+    drawHeader(g, m);
+    drawWeekdayRow(g, cx);
+    const marks = monthMarks(m);
+    drawCalendarGrid(g, m, cx, cw, marks);
+    drawFooter(g, m, marks);
+    drawGrain(g, m * 77 + seasonKey.length, hasPhoto ? PHOTO_H : 0);
+
+    g.restore();
+  }
+
+  function redrawCard() {
+    redrawVersion++;
+    const g = ctx;
+    try {
+      drawCard(g);
+    } catch (err) {
+      if (window.console && console.error) console.error(err);
+    }
+    invalidateBlob();
+  }
+
+  function scheduleRedraw() {
+    if (redrawTimer) return;
+    redrawTimer = setTimeout(function () {
+      redrawTimer = null;
+      redrawCard();
+    }, 140);
+  }
+
+  /* =========================================================
+     이미지 저장 (blob URL + a[download])
+     ========================================================= */
+  const card = $('card');
+  const ctx = card.getContext('2d');
+  let readyBlobUrl = null;
+  let readyDirty = true;
+  let blobTimer = null;
+
+  function invalidateBlob() {
+    readyDirty = true;
+    if (blobTimer) clearTimeout(blobTimer);
+    // 미리 PNG blob을 만들어 두면 저장 버튼을 눌렀을 때 곧바로 내보낼 수 있다
+    blobTimer = setTimeout(function () { blobTimer = null; buildBlob(); }, 400);
+  }
+
+  function buildBlob() {
+    const token = redrawVersion;
+    try {
+      card.toBlob(function (blob) {
+        if (!blob || token !== redrawVersion) return;
+        if (readyBlobUrl) { try { URL.revokeObjectURL(readyBlobUrl); } catch (e) {} }
+        readyBlobUrl = URL.createObjectURL(blob);
+        readyDirty = false;
+      }, 'image/png');
+    } catch (e) {}
+  }
+
+  function onSaveClick() {
+    // 아직 그리지 않은 입력이 있으면 먼저 지금 화면 그대로 반영한다
+    if (redrawTimer) { clearTimeout(redrawTimer); redrawTimer = null; redrawCard(); }
+    const status = $('saveStatus');
+    const m = state.month;
+    const filename = '2027년_' + m + '월_가족달력.png';
+
+    function fireUrl(url) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { a.remove(); } catch (e) {} }, 2000);
+      status.textContent = '2027년 ' + m + '월 달력 이미지를 만들었어요. 저장하거나 공유 창에서 골라 주세요.';
+    }
+
+    if (readyBlobUrl && !readyDirty) {
+      fireUrl(readyBlobUrl);
+      return;
+    }
+
+    // 미리 만든 blob이 없으면 탭한 순간 안에서 끝나도록 동기 방식(data URL)으로 내보낸다
+    try {
+      const dataUrl = card.toDataURL('image/png');
+      if (dataUrl && dataUrl.indexOf('data:image/png') === 0) {
+        fireUrl(dataUrl);
+      } else {
+        status.textContent = '이미지를 만들지 못했어요. 다시 한 번 눌러 주세요.';
+      }
+    } catch (e) {
+      status.textContent = '이미지를 만들지 못했어요. 다시 한 번 눌러 주세요.';
+    }
+  }
+
+  /* =========================================================
+     이벤트 연결
+     ========================================================= */
+  function bindEvents() {
+    $('photoInput').addEventListener('change', function (ev) {
+      const file = ev.target.files && ev.target.files[0];
+      ev.target.value = '';
+      if (!file) return;
+      if (file.type && file.type.indexOf('image/') !== 0) {
+        $('photoMsg').textContent = '사진 파일을 골라 주세요. (JPG, PNG 등)';
+        return;
+      }
+      const m = state.month;
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        try {
+          let data = compressPhoto(img);
+          let saved = store.set(K.photo(m), data);
+          if (!saved) {
+            // 이 기기의 저장 공간이 모자라면 한 단계 더 줄여 다시 담아 본다
+            data = encodePhoto(img, 1000, 0.7);
+            saved = store.set(K.photo(m), data);
+          }
+          state.photoData[m] = data;
+          photoCache[m] = null;
+          state.photoMemoryOnly[m] = !saved;
+          renderPhotoUI();
+          renderSeasonUI();
+          redrawCard();
+        } catch (e) {
+          $('photoMsg').textContent = '사진을 읽지 못했어요. 다른 사진으로 한 번 더 시도해 주세요.';
+        }
+      };
+      img.onerror = function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        $('photoMsg').textContent = '사진을 읽지 못했어요. 다른 사진으로 한 번 더 시도해 주세요.';
+      };
+      img.src = url;
+    });
+
+    $('photoClear').addEventListener('click', function () {
+      const m = state.month;
+      state.photoData[m] = null;
+      photoCache[m] = null;
+      state.photoMemoryOnly[m] = false;
+      store.del(K.photo(m));
+      renderPhotoUI();
+      renderSeasonUI();
+      redrawCard();
+    });
+
+    $('photoPosSeg').addEventListener('click', function (ev) {
+      const btn = ev.target.closest ? ev.target.closest('button[data-pos]') : null;
+      if (!btn) return;
+      const m = state.month;
+      const pos = btn.getAttribute('data-pos');
+      if (pos !== 'top' && pos !== 'center' && pos !== 'bottom') return;
+      state.photoPos[m] = pos;
+      store.set(K.photoPos(m), pos);
+      renderPhotoUI();
+      redrawCard();
+    });
+
+    $('photoToneSeg').addEventListener('click', function (ev) {
+      const btn = ev.target.closest ? ev.target.closest('button[data-tone]') : null;
+      if (!btn) return;
+      const m = state.month;
+      const tone = btn.getAttribute('data-tone');
+      if (tone !== 'original' && tone !== 'soft') return;
+      if (state.photoTone[m] === tone) return;
+      state.photoTone[m] = tone;
+      store.set(K.photoTone(m), tone);
+      renderPhotoUI();
+      renderSeasonUI();
+      redrawCard();
+    });
+
+    $('customInput').addEventListener('input', function (ev) {
+      const m = state.month;
+      let v = ev.target.value;
+      if (v.length > 90) { v = v.slice(0, 90); ev.target.value = v; }
+      state.custom[m] = v;
+      if (v.trim() === '') store.del(K.custom(m)); else store.set(K.custom(m), v);
+      updateCustomCount();
+      const hasCustom = v.trim().length > 0;
+      $('customBadge').hidden = !hasCustom;
+      const btns = $('quoteList').querySelectorAll('.quote-btn');
+      for (let i = 0; i < btns.length; i++) {
+        const active = !hasCustom && i === state.quoteIdx[m];
+        btns[i].classList.toggle('active', active);
+        btns[i].setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+      scheduleRedraw();
+    });
+
+    $('customClear').addEventListener('click', function () {
+      const m = state.month;
+      $('customInput').value = '';
+      state.custom[m] = '';
+      store.del(K.custom(m));
+      syncCustomUI();
+      redrawCard();
+    });
+
+    $('miniCal').addEventListener('click', function (ev) {
+      const btn = ev.target.closest ? ev.target.closest('button[data-day]') : null;
+      if (!btn) return;
+      selectDate(parseInt(btn.getAttribute('data-day'), 10), true);
+    });
+
+    $('annivList').addEventListener('click', function (ev) {
+      const btn = ev.target.closest ? ev.target.closest('button[data-day]') : null;
+      if (!btn) return;
+      selectDate(parseInt(btn.getAttribute('data-day'), 10), true);
+    });
+
+    $('annivSave').addEventListener('click', onSaveAnniv);
+    $('annivDelete').addEventListener('click', onDeleteAnniv);
+    $('annivInput').addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); onSaveAnniv(); }
+    });
+
+    $('saveBtn').addEventListener('click', onSaveClick);
+  }
+
+  /* =========================================================
+     시작
+     ========================================================= */
+  function renderAllUI() {
+    renderMonthStrip();
+    renderPhotoUI();
+    renderSeasonUI();
+    renderQuoteUI();
+    renderMiniCal();
+    renderAnnivEditor();
+    renderAnnivList();
+    updateCanvasLabel();
+  }
+
+  function init() {
+    initMonth();
+    loadAllState();
+    bindEvents();
+    renderAllUI();
+
+    // 폰트가 준비되면 한 번 더 정확하게 그린다
+    if (document.fonts && document.fonts.load) {
+      const loads = [];
+      try {
+        loads.push(document.fonts.load('700 48px Hahmlet'));
+        loads.push(document.fonts.load('800 106px Hahmlet'));
+        loads.push(document.fonts.load('600 18px Hahmlet'));
+        loads.push(document.fonts.load('400 24px Pretendard'));
+        loads.push(document.fonts.load('600 24px Pretendard'));
+        loads.push(document.fonts.load('700 26px Pretendard'));
+        loads.push(document.fonts.load('800 24px Pretendard'));
+        loads.push(document.fonts.load('400 46px Jua'));
+      } catch (e) {}
+      if (loads.length) {
+        Promise.all(loads).then(function () { redrawCard(); }).catch(function () {});
+      }
+      if (document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function () { redrawCard(); }).catch(function () {});
+      }
+    }
+
+    ensurePhotoImage(state.month);
+    redrawCard();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
